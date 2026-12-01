@@ -1,0 +1,47 @@
+classDiagram
+  direction LR
+  class IndexHtml {
+    +header: Nav, LangSwitcher
+    +sections: 8 x section[data-scene]
+    +footer
+  }
+  class I18n {
+    +dict: kk, ru, en
+    +t(key, lang) string
+  }
+  class LanguageController {
+    -current: string
+    +detectLang() string
+    +apply(lang)
+    -renderTexts()
+    -renderAttrs()
+    -saveLang()
+  }
+  class SceneController {
+    -observer: IntersectionObserver
+    +observe(sections)
+    -setScene(name)
+    -reducedMotion: bool
+  }
+  class NavController {
+    +toggleBurger()
+    +highlightActive(id)
+    +backToTop()
+  }
+  class StyleCss {
+    +tokens: --sky --ground --accent --gold
+    +scenes: body[data-scene=...]
+    +ornaments: SVG borders
+  }
+  class Assets {
+    +img: photos (no EXIF)
+    +video: mp4 (lazy, muted)
+    +svg: inline illustrations
+  }
+  IndexHtml --> LanguageController : buttons
+  LanguageController --> I18n : reads strings
+  IndexHtml --> SceneController : sections
+  SceneController --> StyleCss : sets data-scene
+  IndexHtml --> NavController : menu
+  IndexHtml --> Assets
+  IndexHtml --> StyleCss
