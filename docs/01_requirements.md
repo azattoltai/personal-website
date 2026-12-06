@@ -1,7 +1,7 @@
 # T1. Requirements baseline and Agile plan
 
 ## 1. Vision
-"From Jailau to Code" is a minimal one-page personal website that tells the story of Azat Toltay — from Zhetisay in the south of Kazakhstan to KBTU and a future in AI engineering. (Iteration 1 used Kazakh-ornament scroll scenes; iteration 2 switched to a minimal modern design — see §10.)
+The project is a minimal one-page personal website that tells the story of Azat Toltay — from Zhetisay in the south of Kazakhstan to KBTU and a future in AI engineering. (Iteration 1 used Kazakh-ornament scroll scenes; iteration 2 switched to a minimal modern design — see §10.)
 
 ## 2. Target audience and user goals
 | Audience | Goal on the site |
@@ -111,4 +111,4 @@
 |---|---|---|---|
 | 0 | 01.12 | Requirements, privacy, design (Checkpoints #01–#02) | Decided: one-page site instead of multi-page (simpler to explain and maintain); no login; sensitive stories omitted (see T2). |
 | 1 | 01.12 | Working trilingual prototype with content and Kazakh-ornament scroll scenes (Checkpoint #03) | Prototype worked in all 3 languages, but the full-screen illustrated scenes made the page heavy and distracted from the content. After review I decided to switch to a minimal style. |
-| 2 | 06.12 | Minimal modern redesign, media dialog, accessibility, deployment, tests, review (Checkpoints #04–#05) | Removed 8 SVG scenes; added light/dark theme, scroll progress, video dialog, copy e-mail, View Transitions. Owner review: removed the childhood photo and the repeated "From Jailau to Code" tagline, replaced emoji with SVG icons; made a copy of the curator platform with curator-only registration. Second owner review: removed the header logo, switched the palette from steppe gold to meadow green, made the curator repo private and replaced its link with a read-only guest demo (code GUEST2026, fictional data). |
+| 2 | 06.12 | Minimal modern redesign, media dialog, accessibility, deployment, tests, review (Checkpoints #04–#05) | Removed 8 SVG scenes; added light/dark theme, scroll progress, video dialog, copy e-mail, View Transitions. Owner review: removed the childhood photo and the repeated tagline, replaced emoji with SVG icons; made a copy of the curator platform with curator-only registration. Second owner review: removed the header logo, switched the palette from steppe gold to meadow green, made the curator repo private and replaced its link with a read-only guest demo (code GUEST2026, fictional data). |

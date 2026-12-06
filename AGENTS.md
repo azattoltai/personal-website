@@ -1,6 +1,6 @@
 # AGENTS.md — instructions for AI coding agents
 
-Project: **"From Jailau to Code"**, the personal website of Azat Toltay (KBTU, Information Systems, 3rd year).
+Project: the personal website of Azat Toltay (KBTU, Information Systems, 3rd year).
 Course: Software Engineering, TSIS #01 "Vibe-Coded Personal Website".
 
 ## Scope

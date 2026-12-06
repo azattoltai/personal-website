@@ -1,4 +1,4 @@
-# From Jailau to Code — Azat Toltay
+# Azat Toltay — personal website
 
 Personal website of Azat Toltay, 3rd-year Information Systems student at KBTU and future AI engineer.
 Built for Software Engineering TSIS #01 ("Vibe-Coded Personal Website") with Claude Code as the AI coding assistant.
