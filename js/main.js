@@ -153,23 +153,30 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2200);
   }
-  /* Clipboard API needs HTTPS and is missing in some in-app browsers (Telegram, Instagram):
-     fall back to a hidden textarea + execCommand("copy") */
-  async function copyText(text) {
-    try {
-      if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
-    } catch (e) { /* try the fallback below */ }
+  /* Copy without depending on one API:
+     1) hidden <textarea> + execCommand("copy") runs synchronously inside the click,
+        so Safari / Firefox / in-app browsers still see the user gesture;
+     2) if that fails, the async Clipboard API (needs HTTPS and permission). */
+  function copyWithTextarea(text) {
     const area = document.createElement("textarea");
     area.value = text;
     area.setAttribute("readonly", "");
     area.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px;"; // 16px: no zoom on iOS
     document.body.appendChild(area);
+    area.focus();
     area.select();
     area.setSelectionRange(0, text.length);
     let ok = false;
     try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
     area.remove();
     return ok;
+  }
+  async function copyText(text) {
+    if (copyWithTextarea(text)) return true;
+    try {
+      if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e) { /* fall through */ }
+    return false;
   }
   // last resort: highlight the address so the visitor can copy it by hand
   function selectEmailText() {
@@ -184,7 +191,9 @@
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const text = btn.dataset.copy;
-      if (await copyText(text)) { showToast(t("ui.copied")); return; }
+      const ok = await copyText(text);
+      btn.focus();
+      if (ok) { showToast(t("ui.copied")); return; }
       selectEmailText();
       showToast(t("ui.copyFail"));
     });

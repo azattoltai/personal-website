@@ -6,7 +6,7 @@
 |---|---|
 | Public URL | https://azat-toltay-page.gt.tc (InfinityFree free subdomain, free SSL) |
 | Repository | https://github.com/azattoltai/personal-website |
-| Release tag | `v1.1` (`v1.0` + fix D-11 from the user test; final commit: see `04_Demo.txt`) |
+| Release tag | `v1.2` (`v1.0` + fix D-11 from the user test; final commit: see `04_Demo.txt`) |
 | Launch date | 06.12.2026 |
 | Upload method | InfinityFree File Manager → `htdocs/` (contents of `site-upload.zip`: `index.html`, `favicon.svg`, `css/`, `js/`, `assets/`) |
 | Related demo | Knowledge & Education guest demo: https://curator-platform-demo.onrender.com (guest code `GUEST2026`, read-only, fictional data) |
