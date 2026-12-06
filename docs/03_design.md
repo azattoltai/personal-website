@@ -28,26 +28,26 @@ Iteration 1 used a full-screen Kazakh-ornament illustration behind every section
 Static client-only website. The browser downloads four kinds of files from InfinityFree over HTTPS:
 
 ```
-index.html ──▶ css/style.css   (tokens, layout, scenes, ornaments)
+index.html ──▶ css/style.css   (tokens, light/dark themes, layout)
            ──▶ js/i18n.js      (content dictionaries kk/ru/en)
-           ──▶ js/main.js      (LanguageController, SceneController, NavController)
+           ──▶ js/main.js      (LanguageController, ThemeController, NavController, video dialog)
            ──▶ assets/         (photos, videos, favicon)
 ```
 There is no server code and no database, so the attack surface is minimal (NFR-05).
 
-**Page / component structure.** `index.html` contains the header (logo, nav, language buttons), `main` with eight `section[data-scene]` elements and a footer. Illustrations are inline SVG inside each section, ornaments are reusable SVG `<symbol>`s referenced with `<use>`.
+**Page / component structure.** `index.html` contains the header (nav, language buttons, theme button, burger), `main` with eight `section` elements and a footer. Icons are reusable inline SVG `<symbol>`s referenced with `<use>`.
 
-**Navigation.** Fixed header with anchor links and smooth scrolling; on screens < 960 px the links move into a burger menu (`button[aria-expanded]`). The active link is highlighted by the same IntersectionObserver that changes scenes. A "back to top" button appears after the first screen.
+**Navigation.** Fixed header with anchor links and smooth scrolling; on screens < 960 px the links move into a burger menu (`button[aria-expanded]`). The active link is highlighted by an IntersectionObserver. A "back to top" button appears after the first screen.
 
 **Language switching.** Every visible text element has `data-i18n="key"`; attributes such as `alt` and `aria-label` use `data-i18n-attr="alt:key"`. `LanguageController.apply(lang)` looks up the key in `I18N[lang]` and replaces `textContent`, then updates `<html lang>`, `document.title`, `meta[name=description]` and `aria-pressed` on the buttons. Priority: `?lang=` URL parameter → `localStorage` → `navigator.language` → `en`. The static HTML contains the English text so the page is readable even without JavaScript.
 
-**Storage.** Only `localStorage["lang"]`. No cookies, no forms, no server storage.
+**Storage.** Only `localStorage["lang"]` and `localStorage["theme"]`. No forms, no server storage; the site sets no cookies (the host adds its own anti-bot cookie `__test`).
 
 **Theme.** Colours are CSS variables. The default follows `prefers-color-scheme`; the theme button sets `<html data-theme="light|dark">` and saves it in `localStorage["theme"]`. A small inline script in `<head>` applies the saved theme before the first paint (no flash).
 
 **Modern features.** Scroll progress bar; active menu item via IntersectionObserver; reveal-on-scroll; View Transitions API for language/theme switch (with fallback); native `<dialog>` for project videos (Esc, backdrop click, focus return); Clipboard API to copy the e-mail with an `aria-live` toast. Everything is disabled or instant with `prefers-reduced-motion: reduce`.
 
-**Palette (iteration 2):** neutral background `#fafaf7` / `#0e0f11`, text `#16161a` / `#ececec`, one accent — steppe gold `#a8740a` (light) / `#e3b04b` (dark). The qoshqar-müiz ornament remains only as the logo mark — a small reference to Kazakh culture.
+**Palette (iteration 2, "meadow green"):** background `#f7f7f2` / `#0c1411`, text `#14201a` / `#e4ece7`, one accent — `#047857` (light, 5.1:1 on the background) / `#34d399` (dark). The header logo was removed after owner review; the qoshqar-müiz ornament remains only in the favicon — a small reference to Kazakh culture.
 
 ## 5. Design decisions and trade-offs
 | ID | Decision | Alternatives | Trade-off / reason |
