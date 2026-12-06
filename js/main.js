@@ -153,14 +153,40 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2200);
   }
+  /* Clipboard API needs HTTPS and is missing in some in-app browsers (Telegram, Instagram):
+     fall back to a hidden textarea + execCommand("copy") */
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e) { /* try the fallback below */ }
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px;"; // 16px: no zoom on iOS
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    area.remove();
+    return ok;
+  }
+  // last resort: highlight the address so the visitor can copy it by hand
+  function selectEmailText() {
+    const el = document.querySelector(".contact .email");
+    if (!el || !window.getSelection) return;
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(btn.dataset.copy);
-        showToast(t("ui.copied"));
-      } catch (e) {
-        showToast(t("ui.copyFail"));
-      }
+      const text = btn.dataset.copy;
+      if (await copyText(text)) { showToast(t("ui.copied")); return; }
+      selectEmailText();
+      showToast(t("ui.copyFail"));
     });
   });
 

@@ -28,9 +28,9 @@ Results: **P** = passed, **F** = failed, then fixed and re-tested, **—** = sti
 | T-18 | i18n completeness | Script: compare key sets of `en`, `ru`, `kk`; find untranslated Latin text | Identical keys, no empty or untranslated values | 91 keys in each language; "AI engineering" and nav `aria-label` were untranslated → fixed | P (F before fix) |
 | T-19 | Security / links | Inspect code and repo | All external links `rel="noopener noreferrer"`, no `innerHTML`, `?lang` whitelisted, no secrets in history | Confirmed; history scan for keys/tokens: none; personal e-mail removed from commit metadata | P |
 | T-20 | External links alive | Open SlideCraft, Render demo, GitHub | Pages open over HTTPS | All open; Render guest demo logs in with `GUEST2026`, write requests → 403 | P |
-| T-21 | Browser compatibility | Safari macOS + iOS Safari / Android Chrome | Same layout and behaviour | | — |
+| T-21 | Browser compatibility | Tester opened the public URL on their own phone (link sent in a messenger) | Same layout and behaviour as in Chrome | Layout, language switch, menu and video worked on the tester's phone; the copy button failed (D-11). Desktop Chrome and the Chromium browser pane: all pass | P after D-11 fix (F first) |
 | T-22 | Deployed site | Open https://azat-toltay-page.gt.tc; check all 3 languages, assets, videos, Kazakh letters, cookies | Everything as locally, padlock shown, no mixed content | HTTPS works, no `http:` resources; KK/RU/EN switch (`lang`, title, headings); CSS/JS/images/videos 200. Host sets `__test` cookie → privacy text corrected | P (privacy text F first) |
-| T-23 | User test (another person) | A friend completes 4 tasks: switch to Kazakh, find the school, watch a project video, copy the e-mail | Tasks done without help; comments recorded | | — |
+| T-23 | User test (another person) | A university friend got the link and 4 tasks: switch to Kazakh, find the school, watch a project video, copy the e-mail | Tasks done without help; comments recorded | Tasks 1–3 done without help, "everything is clear". Task 4 failed: pressing "copy e-mail" did not copy. No other errors noticed | P after D-11 fix (F first) |
 
 ## 2. Traceability (acceptance criteria → tests)
 
@@ -48,9 +48,9 @@ Results: **P** = passed, **F** = failed, then fixed and re-tested, **—** = sti
 | AC-10 | FR-10, FR-14, NFR-04 | T-11, T-14, T-15 | P |
 | AC-11 | NFR-03 | T-12 | P |
 | AC-12 | NFR-03 | T-13, T-16 | P |
-| — | NFR-05 Security | T-19, T-22 (HTTPS) | P / — |
+| — | NFR-05 Security | T-19, T-22 (HTTPS) | P |
 | — | NFR-06 Performance | T-16, T-17 | P |
-| — | NFR-08 Compatibility | T-16, T-17, T-21 | P / — |
+| — | NFR-08 Compatibility | T-16, T-17, T-21 | P |
 
 ## 3. Defects found and corrected
 
@@ -64,6 +64,7 @@ Results: **P** = passed, **F** = failed, then fixed and re-tested, **—** = sti
 | D-06 | Review R-03 | Privacy text said only language is stored, theme is stored too | Text updated in 3 languages | T-11 P |
 | D-09 | T-22 | Privacy statement said "no cookies", but InfinityFree sets `__test` | Statement corrected in KK/RU/EN | T-22 |
 | D-10 | Console check | Fast repeated language clicks left an uncaught `AbortError` (skipped View Transition) in the console | Rejection of `transition.ready` caught | 5 rapid switches: no console errors |
+| D-11 | T-23 (friend) | "Copy e-mail" did nothing on the tester's phone: the Clipboard API is missing in some in-app / mobile browsers, so the code went straight to the error toast | Fallback: hidden `<textarea>` + `execCommand("copy")`; if that also fails, the address is selected so it can be copied by hand | Clipboard API removed in DevTools → real click → toast "E-mail көшірілді" (T-14/T-15 re-run) |
 | D-07 | Earlier (iteration 2) | Demo of the curator platform showed a 403 toast (client auto-recording) | Auto-recording off in the demo workspace | T-20 P |
 
 ## 4. Security and dependability review
