@@ -22,4 +22,4 @@ Full prompts and responses are exported from the Claude Code transcript into `03
 | 9 | 06.12.2026 | Agentic review | Review prompt in `08_agentic_review.md` (requirements, security, accessibility, maintainability, privacy; cite file:line; no edits) | 12 findings R-01…R-12 with fixes | Agent treated outdated AC-05 as truth (R-02) and suggested `aria-pressed` with an action label (R-05) → corrected; CSP and `light-dark()` rejected with reasons | Every finding checked in code/browser; 8 accepted, 2 corrected, 2 rejected |
 
 ## Agentic review results
-_Filled during iteration 2: at least 3 accepted, 1 corrected and 1 rejected suggestion with reasons._
+See `08_agentic_review.md`: 12 findings, **8 accepted, 2 corrected, 2 rejected**, each verified in the code, the browser or Lighthouse. Exchange 10 (owner decision): Azat asked to remove the prepared video captions; recorded as a known limitation.
