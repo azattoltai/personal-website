@@ -11,7 +11,7 @@
 | C-06 | Education | School-gymnasium No. 1 named after M. Gorky, Zhetisay, 2024, graduated with honours (red certificate) | Azat | ✓ | ✓ | ✓ |
 | C-07 | Subjects | Statistics, Databases, Algorithms & Data Structures, Calculus, Principles of Programming, Web Development — with "what I learned" | Azat's own words, edited | ✓ | ✓ | ✓ |
 | C-08 | Projects | SlideCraft — presentation studio site + Telegram bot; video `SlideCraft-promo.mp4`; public link slide-craft.infinityfreeapp.com | Azat's project and video | ✓ | ✓ | ✓ |
-| C-09 | Projects | Knowledge & Education — platform for curators: students, schedule, payments, homework; video `KandE.mp4`; read-only **guest demo** (guest code GUEST2026, fictional students, changes are rejected by the server); the source repo is private | Azat's project and video; data in the video is demo data (confirmed by Azat 01.12.2026) | ✓ | ✓ | ✓ |
+| C-09 | Projects | Knowledge & Education — platform for curators: students, schedule, payments, homework; video `KandE.mp4`; read-only **guest demo** https://curator-platform-demo.onrender.com (guest code GUEST2026, fictional students, changes are rejected by the server); the source repo is private | Azat's project and video; data in the video is demo data (confirmed by Azat 01.12.2026) | ✓ | ✓ | ✓ |
 | C-10 | Hobbies | Series, anime, manga, comics; plays ukulele and bayan | Azat | ✓ | ✓ | ✓ |
 | C-11 | Activities | Small trade business (snacks, goods from China), presentation design service, concert volunteering | Azat | ✓ | ✓ | ✓ |
 | C-12 | Future | Plans to become an AI engineer | Azat | ✓ | ✓ | ✓ |
