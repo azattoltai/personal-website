@@ -97,7 +97,7 @@ const I18N = {
     "contact.p": "Want to work together or have a question? Write to me:",
     "contact.email": "Write an e-mail",
     "contact.privacy.title": "Privacy",
-    "contact.privacy.text": "This website does not use cookies, analytics or forms and does not collect any visitor data. The selected language and theme are stored only in your browser (localStorage). Photos and texts belong to Azat Toltay and may not be reused without permission.",
+    "contact.privacy.text": "This website has no analytics or forms and does not collect any visitor data. It sets no cookies itself; the free host (InfinityFree) adds one technical cookie, __test, for bot protection. The selected language and theme are stored only in your browser (localStorage). Photos and texts belong to Azat Toltay and may not be reused without permission.",
 
     "footer.text": "© 2026 Azat Toltay. Photos and texts belong to the author.",
     "footer.built": "Built with Claude Code · HTML, CSS, JavaScript"
@@ -199,7 +199,7 @@ const I18N = {
     "contact.p": "Хотите поработать вместе или есть вопрос? Напишите мне:",
     "contact.email": "Написать письмо",
     "contact.privacy.title": "Конфиденциальность",
-    "contact.privacy.text": "Этот сайт не использует cookie, аналитику и формы и не собирает данные посетителей. Выбранные язык и тема хранятся только в вашем браузере (localStorage). Фото и тексты принадлежат Азату Толтаю и не могут использоваться без разрешения.",
+    "contact.privacy.text": "На этом сайте нет аналитики и форм, он не собирает данные посетителей. Сам сайт не ставит cookie; бесплатный хостинг (InfinityFree) добавляет одну техническую cookie __test для защиты от ботов. Выбранные язык и тема хранятся только в вашем браузере (localStorage). Фото и тексты принадлежат Азату Толтаю и не могут использоваться без разрешения.",
 
     "footer.text": "© 2026 Азат Толтай. Фото и тексты принадлежат автору.",
     "footer.built": "Сделано с помощью Claude Code · HTML, CSS, JavaScript"
@@ -301,7 +301,7 @@ const I18N = {
     "contact.p": "Бірге жұмыс істегіңіз келе ме, әлде сұрағыңыз бар ма? Маған жазыңыз:",
     "contact.email": "Хат жазу",
     "contact.privacy.title": "Құпиялылық",
-    "contact.privacy.text": "Бұл сайт cookie, аналитика немесе форма қолданбайды және келушілер туралы ешқандай дерек жинамайды. Таңдалған тіл мен тема тек сіздің браузеріңізде (localStorage) сақталады. Суреттер мен мәтіндер Азат Толтайға тиесілі, оларды рұқсатсыз қолдануға болмайды.",
+    "contact.privacy.text": "Бұл сайтта аналитика мен форма жоқ, ол келушілер туралы дерек жинамайды. Сайттың өзі cookie қоймайды; тегін хостинг (InfinityFree) боттардан қорғау үшін бір техникалық cookie (__test) қосады. Таңдалған тіл мен тема тек сіздің браузеріңізде (localStorage) сақталады. Суреттер мен мәтіндер Азат Толтайға тиесілі, оларды рұқсатсыз қолдануға болмайды.",
 
     "footer.text": "© 2026 Азат Толтай. Суреттер мен мәтіндер авторға тиесілі.",
     "footer.built": "Claude Code көмегімен жасалды · HTML, CSS, JavaScript"

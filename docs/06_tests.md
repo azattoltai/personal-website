@@ -30,7 +30,7 @@ Results: **P** = passed, **F** = failed, then fixed and re-tested, **—** = sti
 | T-20 | External links alive | Open SlideCraft, Render demo, GitHub | Pages open over HTTPS | All open; Render guest demo logs in with `GUEST2026`, write requests → 403 | P |
 | T-24 | Video captions (WCAG 1.2.2) | Site in EN → open SlideCraft video; site in KK → open KandE video | Captions shown in the site language, only one track active, other languages selectable in the player | EN: `en:showing`, kk/ru disabled, cue "SlideCraft: 20 ready-made designs…"; KK cue shown | P (F first: browser auto-enabled the RU track too → modes set again on `loadedmetadata`) |
 | T-21 | Browser compatibility | Safari macOS + iOS Safari / Android Chrome | Same layout and behaviour | | — |
-| T-22 | Deployed site | Open the InfinityFree HTTPS URL; check all 3 languages, assets, videos, Kazakh letters | Everything as locally, padlock shown | | — |
+| T-22 | Deployed site | Open https://azat-toltay-page.gt.tc; check all 3 languages, assets, videos, captions, Kazakh letters, cookies | Everything as locally, padlock shown, no mixed content | HTTPS works, no `http:` resources; KK/RU/EN switch (`lang`, title, headings); CSS/JS/images/videos 200. First upload was an old build: captions 404 → re-uploaded. Host sets `__test` cookie → privacy text corrected | P after re-upload (F first) |
 | T-23 | User test (another person) | A friend completes 4 tasks: switch to Kazakh, find the school, watch a project video, copy the e-mail | Tasks done without help; comments recorded | | — |
 
 ## 2. Traceability (acceptance criteria → tests)
@@ -64,6 +64,7 @@ Results: **P** = passed, **F** = failed, then fixed and re-tested, **—** = sti
 | D-05 | Review R-01 / T-06 | Menu had 7 links, FR-04 requires 8 | Added "Home" link | T-06 P |
 | D-06 | Review R-03 | Privacy text said only language is stored, theme is stored too | Text updated in 3 languages | T-11 P |
 | D-08 | Review R-06 / T-24 | Promo videos with voice-over had no captions; then two tracks showed at once | KK/RU/EN WebVTT; one track enforced after `loadedmetadata` | T-24 P |
+| D-09 | T-22 | Privacy statement said "no cookies", but InfinityFree sets `__test`; first upload missed captions | Statement corrected in KK/RU/EN; new build uploaded | T-22 |
 | D-07 | Earlier (iteration 2) | Demo of the curator platform showed a 403 toast (client auto-recording) | Auto-recording off in the demo workspace | T-20 P |
 
 ## 4. Security and dependability review

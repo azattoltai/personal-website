@@ -62,4 +62,6 @@ No external icons, stock photos, certificates or third-party media are used.
 A `mailto:a_toltay@kbtu.kz` button and a GitHub link. There is no contact form, so the site stores no visitor data and needs no server-side processing.
 
 ## 6. Privacy statement (shown on the site)
-> This website does not use cookies, analytics or forms and does not collect any visitor data. The selected language is stored only in your browser (localStorage). Photos and texts belong to Azat Toltay and may not be reused without permission.
+> This website has no analytics or forms and does not collect any visitor data. It sets no cookies itself; the free host (InfinityFree) adds one technical cookie, __test, for bot protection. The selected language and theme are stored only in your browser (localStorage). Photos and texts belong to Azat Toltay and may not be reused without permission.
+
+_Update 06.12.2026 (T-22): on the deployed site the host sets the `__test` cookie (InfinityFree anti-bot check); the statement was corrected in all three languages instead of claiming "no cookies"._
