@@ -75,7 +75,7 @@
 - AC-04 Given I am in the Subjects section, When I read it, Then at least 6 subjects are listed, each with a one-sentence description in the current language.
 
 **US-04 (P1)** As an employer, I want to see real projects so that I can evaluate practical skills.
-- AC-05 Given I am in Projects, When I press play on a project video, Then the video plays muted inline and the project description and technologies are visible.
+- AC-05 Given I am in Projects, When I press play on a project video, Then the video opens in a dialog and starts playing; closing the dialog (button, Esc, click outside) stops it and returns focus to the card. _(Revised in iteration 2 after agentic review R-02.)_
 - AC-06 Given a project repository is private, When I look at the project card, Then no repository link is shown.
 
 **US-05 (P1)** As a mobile visitor, I want a readable layout and menu so that I can use the site on my phone.

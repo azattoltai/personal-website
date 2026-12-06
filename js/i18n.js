@@ -28,7 +28,6 @@ const I18N = {
     "hero.name": "Azat Toltay",
     "hero.role": "Information Systems student at KBTU · future AI engineer",
     "hero.intro": "I come from Zhetisay, a town in the south of Kazakhstan, and today I study in Almaty. I turn my friends' ideas into working web products with the help of AI.",
-    "hero.cta": "See my journey",
 
     "about.title": "About me",
     "about.p1": "My name is Azat. I grew up in Zhetisay, in the Turkistan region (formerly South Kazakhstan). Now I am a third-year student at Kazakh-British Technical University in Almaty.",
@@ -40,7 +39,6 @@ const I18N = {
     "about.f3.label": "Into",
     "about.f3.value": "AI engineering",
     "about.photoNow.alt": "Azat Toltay today, a mirror selfie in an olive shirt-jacket",
-    "about.photoNow.cap": "Today",
 
     "edu.title": "Education",
     "edu.intro": "From Zhetisay to Almaty.",
@@ -98,9 +96,8 @@ const I18N = {
     "contact.title": "Contact",
     "contact.p": "Want to work together or have a question? Write to me:",
     "contact.email": "Write an e-mail",
-    "contact.github": "GitHub",
     "contact.privacy.title": "Privacy",
-    "contact.privacy.text": "This website does not use cookies, analytics or forms and does not collect any visitor data. The selected language is stored only in your browser (localStorage). Photos and texts belong to Azat Toltay and may not be reused without permission.",
+    "contact.privacy.text": "This website does not use cookies, analytics or forms and does not collect any visitor data. The selected language and theme are stored only in your browser (localStorage). Photos and texts belong to Azat Toltay and may not be reused without permission.",
 
     "footer.text": "© 2026 Azat Toltay. Photos and texts belong to the author.",
     "footer.built": "Built with Claude Code · HTML, CSS, JavaScript"
@@ -133,7 +130,6 @@ const I18N = {
     "hero.name": "Азат Толтай",
     "hero.role": "Студент КБТУ, «Информационные системы» · будущий AI-инженер",
     "hero.intro": "Я из Жетысая — города на юге Казахстана, а сейчас учусь в Алматы. С помощью AI превращаю идеи друзей в работающие веб-продукты.",
-    "hero.cta": "Мой путь",
 
     "about.title": "Обо мне",
     "about.p1": "Меня зовут Азат. Я вырос в Жетысае, в Туркестанской области (бывшая Южно-Казахстанская). Сейчас я студент 3 курса Казахстанско-Британского технического университета в Алматы.",
@@ -145,7 +141,6 @@ const I18N = {
     "about.f3.label": "Интересы",
     "about.f3.value": "AI-инженерия",
     "about.photoNow.alt": "Азат Толтай сегодня: селфи в зеркале в оливковой куртке-рубашке",
-    "about.photoNow.cap": "Сегодня",
 
     "edu.title": "Образование",
     "edu.intro": "Из Жетысая в Алматы.",
@@ -203,9 +198,8 @@ const I18N = {
     "contact.title": "Контакты",
     "contact.p": "Хотите поработать вместе или есть вопрос? Напишите мне:",
     "contact.email": "Написать письмо",
-    "contact.github": "GitHub",
     "contact.privacy.title": "Конфиденциальность",
-    "contact.privacy.text": "Этот сайт не использует cookie, аналитику и формы и не собирает данные посетителей. Выбранный язык хранится только в вашем браузере (localStorage). Фото и тексты принадлежат Азату Толтаю и не могут использоваться без разрешения.",
+    "contact.privacy.text": "Этот сайт не использует cookie, аналитику и формы и не собирает данные посетителей. Выбранные язык и тема хранятся только в вашем браузере (localStorage). Фото и тексты принадлежат Азату Толтаю и не могут использоваться без разрешения.",
 
     "footer.text": "© 2026 Азат Толтай. Фото и тексты принадлежат автору.",
     "footer.built": "Сделано с помощью Claude Code · HTML, CSS, JavaScript"
@@ -238,7 +232,6 @@ const I18N = {
     "hero.name": "Азат Толтай",
     "hero.role": "ҚБТУ «Ақпараттық жүйелер» студенті · болашақ AI-инженер",
     "hero.intro": "Мен Қазақстанның оңтүстігіндегі Жетісай қаласынанмын, қазір Алматыда оқимын. Достарымның идеяларын AI көмегімен жұмыс істейтін веб-өнімдерге айналдырамын.",
-    "hero.cta": "Жолымды көру",
 
     "about.title": "Мен туралы",
     "about.p1": "Менің атым — Азат. Түркістан облысындағы (бұрынғы Оңтүстік Қазақстан) Жетісай қаласында өстім. Қазір Алматыдағы Қазақстан-Британ техникалық университетінің 3-курс студентімін.",
@@ -250,7 +243,6 @@ const I18N = {
     "about.f3.label": "Қызығушылығым",
     "about.f3.value": "AI-инженерия",
     "about.photoNow.alt": "Азат Толтай бүгін: зәйтүн түсті күртешедегі айнадағы селфи",
-    "about.photoNow.cap": "Бүгін",
 
     "edu.title": "Білім",
     "edu.intro": "Жетісайдан Алматыға дейін.",
@@ -308,9 +300,8 @@ const I18N = {
     "contact.title": "Байланыс",
     "contact.p": "Бірге жұмыс істегіңіз келе ме, әлде сұрағыңыз бар ма? Маған жазыңыз:",
     "contact.email": "Хат жазу",
-    "contact.github": "GitHub",
     "contact.privacy.title": "Құпиялылық",
-    "contact.privacy.text": "Бұл сайт cookie, аналитика немесе форма қолданбайды және келушілер туралы ешқандай дерек жинамайды. Таңдалған тіл тек сіздің браузеріңізде (localStorage) сақталады. Суреттер мен мәтіндер Азат Толтайға тиесілі, оларды рұқсатсыз қолдануға болмайды.",
+    "contact.privacy.text": "Бұл сайт cookie, аналитика немесе форма қолданбайды және келушілер туралы ешқандай дерек жинамайды. Таңдалған тіл мен тема тек сіздің браузеріңізде (localStorage) сақталады. Суреттер мен мәтіндер Азат Толтайға тиесілі, оларды рұқсатсыз қолдануға болмайды.",
 
     "footer.text": "© 2026 Азат Толтай. Суреттер мен мәтіндер авторға тиесілі.",
     "footer.built": "Claude Code көмегімен жасалды · HTML, CSS, JavaScript"

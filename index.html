@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#f7f7f2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c1411" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
   <script>
     /* Apply the saved theme before the first paint to avoid a flash */
     (function () {
@@ -22,9 +22,6 @@
   <div class="progress" aria-hidden="true"><span></span></div>
 
   <svg class="sr-defs" aria-hidden="true" focusable="false">
-    <symbol id="qoshqar" viewBox="0 0 100 100">
-      <path d="M50 96 V58 M50 58 C50 40 30 42 24 30 C18 18 30 6 42 12 C52 17 47 31 37 28 M50 58 C50 40 70 42 76 30 C82 18 70 6 58 12 C48 17 53 31 63 28 M50 74 C40 74 34 82 26 80 M50 74 C60 74 66 82 74 80" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
@@ -41,6 +38,7 @@
     <div class="header-inner">
       <nav class="nav" id="nav" aria-label="Main navigation" data-i18n-attr="aria-label:nav.main">
         <ul>
+          <li><a href="#hero" data-i18n="nav.home">Home</a></li>
           <li><a href="#about" data-i18n="nav.about">About</a></li>
           <li><a href="#education" data-i18n="nav.education">Education</a></li>
           <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
@@ -83,7 +81,7 @@
     <!-- About -->
     <section id="about" class="section" aria-labelledby="about-title">
       <div class="wrap">
-        <p class="label">01</p>
+        <p class="label" aria-hidden="true">01</p>
         <h2 id="about-title" data-i18n="about.title">About me</h2>
         <div class="about">
           <div class="about-text">
@@ -102,7 +100,7 @@
     <!-- Education -->
     <section id="education" class="section" aria-labelledby="edu-title">
       <div class="wrap">
-        <p class="label">02</p>
+        <p class="label" aria-hidden="true">02</p>
         <h2 id="edu-title" data-i18n="edu.title">Education</h2>
         <p class="muted" data-i18n="edu.intro">From Zhetisay to Almaty.</p>
         <ol class="timeline">
@@ -121,7 +119,7 @@
     <!-- Subjects -->
     <section id="subjects" class="section" aria-labelledby="subj-title">
       <div class="wrap">
-        <p class="label">03</p>
+        <p class="label" aria-hidden="true">03</p>
         <h2 id="subj-title" data-i18n="subj.title">Completed subjects</h2>
         <p class="muted" data-i18n="subj.intro"></p>
         <ul class="list">
@@ -138,7 +136,7 @@
     <!-- Projects -->
     <section id="projects" class="section" aria-labelledby="proj-title">
       <div class="wrap">
-        <p class="label">04</p>
+        <p class="label" aria-hidden="true">04</p>
         <h2 id="proj-title" data-i18n="proj.title">Projects</h2>
         <p class="muted" data-i18n="proj.intro"></p>
         <div class="projects">
@@ -174,7 +172,7 @@
     <!-- Hobbies -->
     <section id="hobbies" class="section" aria-labelledby="hob-title">
       <div class="wrap">
-        <p class="label">05</p>
+        <p class="label" aria-hidden="true">05</p>
         <h2 id="hob-title" data-i18n="hob.title">Hobbies &amp; activities</h2>
         <p class="muted" data-i18n="hob.intro"></p>
         <ul class="bento">
@@ -190,7 +188,7 @@
     <!-- Future -->
     <section id="future" class="section" aria-labelledby="fut-title">
       <div class="wrap">
-        <p class="label">06</p>
+        <p class="label" aria-hidden="true">06</p>
         <h2 id="fut-title" data-i18n="fut.title">Future plans</h2>
         <p data-i18n="fut.p1"></p>
         <ol class="goals">
@@ -204,7 +202,7 @@
     <!-- Contact -->
     <section id="contact" class="section" aria-labelledby="contact-title">
       <div class="wrap">
-        <p class="label">07</p>
+        <p class="label" aria-hidden="true">07</p>
         <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
         <p data-i18n="contact.p">Want to work together or have a question? Write to me:</p>
         <div class="contact">
@@ -239,7 +237,7 @@
   <div class="toast" role="status" aria-live="polite"></div>
   <a class="to-top" href="#hero" data-i18n-attr="aria-label:nav.top" aria-label="Back to top">↑</a>
 
-  <script src="js/i18n.js?v=4"></script>
-  <script src="js/main.js?v=4"></script>
+  <script src="js/i18n.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>

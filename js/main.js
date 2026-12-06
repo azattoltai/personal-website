@@ -10,7 +10,8 @@
   root.classList.add("js");
 
   const LANGS = ["kk", "ru", "en"];
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const reducedMotion = () => motionQuery.matches;
   let currentLang = "en";
 
   const store = {
@@ -20,7 +21,7 @@
 
   /* Smooth visual change with the View Transitions API when available */
   function withTransition(update) {
-    if (document.startViewTransition && !reducedMotion) document.startViewTransition(update);
+    if (document.startViewTransition && !reducedMotion()) document.startViewTransition(update);
     else update();
   }
 
@@ -76,9 +77,15 @@
   const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : darkQuery.matches;
   document.querySelector(".theme-toggle").addEventListener("click", () => {
     const next = isDark() ? "light" : "dark";
-    withTransition(() => { root.dataset.theme = next; });
+    withTransition(() => { root.dataset.theme = next; syncThemeColor(); });
     store.set("theme", next);
   });
+  /* keep the browser UI colour in line with a manually chosen theme */
+  function syncThemeColor() {
+    const color = isDark() ? "#0c1411" : "#f7f7f2";
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", color));
+  }
+  if (root.dataset.theme) syncThemeColor();
 
   /* ---------- NavController ---------- */
   const header = document.querySelector(".site-header");
@@ -128,11 +135,11 @@
     document.querySelectorAll("main section[id]").forEach((s) => activeObserver.observe(s));
 
     // reveal blocks once
-    const revealTargets = document.querySelectorAll(".section .wrap > *, .hero .wrap > *");
+    const revealTargets = document.querySelectorAll(".section .wrap > *");
     const revealObserver = new IntersectionObserver((entries, obs) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); obs.unobserve(e.target); } });
     }, { threshold: 0.1 });
-    revealTargets.forEach((el) => { el.classList.add("reveal"); if (reducedMotion) el.classList.add("is-in"); else revealObserver.observe(el); });
+    revealTargets.forEach((el) => { el.classList.add("reveal"); if (reducedMotion()) el.classList.add("is-in"); else revealObserver.observe(el); });
   }
 
   /* ---------- Copy e-mail + toast ---------- */

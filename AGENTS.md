@@ -6,7 +6,7 @@ Course: Software Engineering, TSIS #01 "Vibe-Coded Personal Website".
 ## Scope
 - One static page (`index.html`) with 8 sections: Hero, About, Education, Subjects, Projects, Hobbies & Activities, Future, Contact.
 - Three languages: Kazakh (`kk`), Russian (`ru`), English (`en`). Every visible string, button, `title` and `meta description` must exist in all three.
-- Minimal modern style (iteration 2): neutral colours, one gold accent, light/dark theme, qoshqar-müiz ornament only as the logo.
+- Minimal modern style (iteration 2): neutral colours, one meadow-green accent, light/dark theme, qoshqar-müiz ornament only in the favicon.
 - No login, no database, no backend. No build step. Hosting: InfinityFree (static files over HTTPS).
 
 ## Out of scope / forbidden
