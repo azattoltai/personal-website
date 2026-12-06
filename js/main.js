@@ -1,36 +1,46 @@
-/* From Jailau to Code — behaviour
-   LanguageController: KK/RU/EN switching (FR-02, FR-03)
-   SceneController:    background scene + active menu item while scrolling (FR-11, FR-12)
-   NavController:      burger menu, back-to-top (FR-04, FR-12) */
+/* From Jailau to Code — behaviour (iteration 2, minimal design)
+   LanguageController  KK/RU/EN switching, remembered (FR-02, FR-03)
+   ThemeController     light / dark theme, remembered (FR-11)
+   NavController       burger menu, active section, progress bar, back to top (FR-04, FR-12)
+   Extras              copy e-mail with toast, video dialog, reveal on scroll */
 (function () {
   "use strict";
 
-  document.documentElement.classList.add("js");
+  const root = document.documentElement;
+  root.classList.add("js");
 
   const LANGS = ["kk", "ru", "en"];
-  const STORAGE_KEY = "lang";
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let currentLang = "en";
+
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+  };
+
+  /* Smooth visual change with the View Transitions API when available */
+  function withTransition(update) {
+    if (document.startViewTransition && !reducedMotion) document.startViewTransition(update);
+    else update();
+  }
+
+  const t = (key) => {
+    const dict = I18N[currentLang] || I18N.en;
+    return key in dict ? dict[key] : I18N.en[key];
+  };
 
   /* ---------- LanguageController ---------- */
-  function readStoredLang() {
-    try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
-  }
-  function storeLang(lang) {
-    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* private mode: ignore */ }
-  }
-
   function detectLang() {
     const fromUrl = new URLSearchParams(location.search).get("lang");
     if (LANGS.includes(fromUrl)) return fromUrl;
-    const stored = readStoredLang();
+    const stored = store.get("lang");
     if (LANGS.includes(stored)) return stored;
     const browser = (navigator.language || "en").slice(0, 2).toLowerCase();
     return LANGS.includes(browser) ? browser : "en";
   }
 
   function applyLang(lang) {
-    const dict = I18N[lang] || I18N.en;
-    const t = (key) => (key in dict ? dict[key] : I18N.en[key]);
+    currentLang = LANGS.includes(lang) ? lang : "en";
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const value = t(el.dataset.i18n);
@@ -44,84 +54,41 @@
       });
     });
 
-    document.documentElement.lang = lang;
+    root.lang = currentLang;
     document.title = t("meta.title");
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute("content", t("meta.description"));
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === currentLang)));
 
-    document.querySelectorAll(".lang button").forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
-    });
-
-    storeLang(lang);
+    store.set("lang", currentLang);
     const url = new URL(location.href);
-    url.searchParams.set("lang", lang);
+    url.searchParams.set("lang", currentLang);
     history.replaceState(null, "", url.pathname + url.search + url.hash);
   }
 
   document.querySelectorAll(".lang button").forEach((btn) => {
-    btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    btn.addEventListener("click", () => withTransition(() => applyLang(btn.dataset.lang)));
   });
   applyLang(detectLang());
 
-  /* ---------- Stars for the night scene (generated, deterministic) ---------- */
-  const starGroup = document.querySelector(".stars");
-  if (starGroup) {
-    let seed = 7;
-    const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
-    const ns = "http://www.w3.org/2000/svg";
-    for (let i = 0; i < 140; i++) {
-      const c = document.createElementNS(ns, "circle");
-      c.setAttribute("cx", (rnd() * 1600).toFixed(0));
-      c.setAttribute("cy", (rnd() * 620).toFixed(0));
-      c.setAttribute("r", (0.8 + rnd() * 2.2).toFixed(1));
-      starGroup.appendChild(c);
-    }
-  }
-
-  /* ---------- SceneController ---------- */
-  const scenes = document.querySelectorAll(".scene");
-  const sections = document.querySelectorAll("main .section");
-  const navLinks = document.querySelectorAll(".nav a");
-
-  function setScene(section) {
-    const name = section.dataset.scene;
-    document.body.dataset.scene = name;
-    scenes.forEach((s) => s.classList.toggle("is-active", s.dataset.for === name));
-    navLinks.forEach((a) => {
-      if (a.getAttribute("href") === "#" + section.id) a.setAttribute("aria-current", "true");
-      else a.removeAttribute("aria-current");
-    });
-  }
-
-  if ("IntersectionObserver" in window) {
-    // a section becomes active when it crosses the middle of the screen
-    const sceneObserver = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) setScene(e.target); });
-    }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
-    sections.forEach((s) => sceneObserver.observe(s));
-
-    // panels fade in once
-    const revealObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add("is-in"); obs.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll(".panel").forEach((p) => {
-      if (reducedMotion) p.classList.add("is-in"); else revealObserver.observe(p);
-    });
-  } else {
-    document.querySelectorAll(".panel").forEach((p) => p.classList.add("is-in"));
-  }
+  /* ---------- ThemeController ---------- */
+  const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : darkQuery.matches;
+  document.querySelector(".theme-toggle").addEventListener("click", () => {
+    const next = isDark() ? "light" : "dark";
+    withTransition(() => { root.dataset.theme = next; });
+    store.set("theme", next);
+  });
 
   /* ---------- NavController ---------- */
+  const header = document.querySelector(".site-header");
   const burger = document.querySelector(".burger");
   const nav = document.getElementById("nav");
+  const navLinks = nav.querySelectorAll("a");
+  const progress = document.querySelector(".progress span");
+  const toTop = document.querySelector(".to-top");
 
-  function closeMenu() {
-    nav.classList.remove("is-open");
-    burger.setAttribute("aria-expanded", "false");
-  }
+  function closeMenu() { nav.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); }
   burger.addEventListener("click", () => {
     const open = !nav.classList.contains("is-open");
     nav.classList.toggle("is-open", open);
@@ -132,8 +99,85 @@
     if (e.key === "Escape" && nav.classList.contains("is-open")) { closeMenu(); burger.focus(); }
   });
 
-  const toTop = document.querySelector(".to-top");
-  const onScroll = () => toTop.classList.toggle("is-visible", window.scrollY > window.innerHeight * 0.6);
-  window.addEventListener("scroll", onScroll, { passive: true });
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progress.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+      header.classList.toggle("is-scrolled", scrollY > 8);
+      toTop.classList.toggle("is-visible", scrollY > innerHeight * 0.8);
+      ticking = false;
+    });
+  }
+  addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  if ("IntersectionObserver" in window) {
+    // active menu item: the section crossing the middle of the screen
+    const activeObserver = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        navLinks.forEach((a) => {
+          if (a.getAttribute("href") === "#" + e.target.id) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("main section[id]").forEach((s) => activeObserver.observe(s));
+
+    // reveal blocks once
+    const revealTargets = document.querySelectorAll(".section .wrap > *, .hero .wrap > *");
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    revealTargets.forEach((el) => { el.classList.add("reveal"); if (reducedMotion) el.classList.add("is-in"); else revealObserver.observe(el); });
+  }
+
+  /* ---------- Copy e-mail + toast ---------- */
+  const toast = document.querySelector(".toast");
+  let toastTimer;
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2200);
+  }
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        showToast(t("ui.copied"));
+      } catch (e) {
+        showToast(t("ui.copyFail"));
+      }
+    });
+  });
+
+  /* ---------- Video dialog ---------- */
+  const dialog = document.querySelector(".video-dialog");
+  const dialogVideo = dialog.querySelector("video");
+  const dialogTitle = dialog.querySelector("#video-dialog-title");
+  let lastTrigger = null;
+
+  document.querySelectorAll(".thumb[data-video]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      lastTrigger = btn;
+      dialogTitle.textContent = btn.getAttribute("aria-label");
+      dialogVideo.src = btn.dataset.video;
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else { window.open(btn.dataset.video, "_blank", "noopener"); return; }
+      dialogVideo.play().catch(() => { /* autoplay blocked: user presses play */ });
+    });
+  });
+  function closeDialog() { if (dialog.open) dialog.close(); }
+  dialog.querySelector(".dialog-close").addEventListener("click", closeDialog);
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) closeDialog(); });
+  dialog.addEventListener("close", () => {
+    dialogVideo.pause();
+    dialogVideo.removeAttribute("src");
+    dialogVideo.load();
+    if (lastTrigger) lastTrigger.focus();
+  });
 })();

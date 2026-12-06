@@ -2,7 +2,8 @@ classDiagram
   direction LR
   class IndexHtml {
     +header: Nav, LangSwitcher
-    +sections: 8 x section[data-scene]
+    +sections: 8 x section[id]
+    +dialog, toast
     +footer
   }
   class I18n {
@@ -17,11 +18,16 @@ classDiagram
     -renderAttrs()
     -saveLang()
   }
-  class SceneController {
-    -observer: IntersectionObserver
-    +observe(sections)
-    -setScene(name)
-    -reducedMotion: bool
+  class ThemeController {
+    +toggle()
+    -isDark() bool
+    -save(theme)
+  }
+  class MediaController {
+    +openVideo(src)
+    +close()
+    +copyEmail()
+    -showToast(text)
   }
   class NavController {
     +toggleBurger()
@@ -29,19 +35,19 @@ classDiagram
     +backToTop()
   }
   class StyleCss {
-    +tokens: --sky --ground --accent --gold
-    +scenes: body[data-scene=...]
-    +ornaments: SVG borders
+    +tokens: --bg --text --accent
+    +themes: light / dark
   }
   class Assets {
     +img: photos (no EXIF)
     +video: mp4 (lazy, muted)
-    +svg: inline illustrations
+    +svg: inline icons, ornament logo
   }
   IndexHtml --> LanguageController : buttons
   LanguageController --> I18n : reads strings
-  IndexHtml --> SceneController : sections
-  SceneController --> StyleCss : sets data-scene
+  IndexHtml --> ThemeController : theme button
+  ThemeController --> StyleCss : sets data-theme
+  IndexHtml --> MediaController : thumbs, copy button
   IndexHtml --> NavController : menu
   IndexHtml --> Assets
   IndexHtml --> StyleCss

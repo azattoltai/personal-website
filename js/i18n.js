@@ -2,6 +2,12 @@
    Keys are referenced from index.html with data-i18n / data-i18n-attr. */
 const I18N = {
   en: {
+    "ui.theme": "Switch light / dark theme",
+    "ui.close": "Close",
+    "ui.watch": "Watch demo",
+    "ui.copy": "Copy e-mail",
+    "ui.copied": "E-mail copied to clipboard",
+    "ui.copyFail": "Could not copy — please select the address manually",
     "meta.title": "Azat Toltay — From Jailau to Code",
     "meta.description": "Personal website of Azat Toltay, Information Systems student at KBTU and future AI engineer from Zhetisay.",
     "nav.skip": "Skip to content",
@@ -20,7 +26,7 @@ const I18N = {
     "hero.greeting": "Hello, I'm",
     "hero.name": "Azat Toltay",
     "hero.role": "Information Systems student at KBTU · future AI engineer",
-    "hero.intro": "I come from Zhetisay, a town in the south of Kazakhstan, and today I study in Almaty. I turn my friends' ideas into working web products with the help of AI. Scroll down — my story unfolds like a day on the jailau.",
+    "hero.intro": "I come from Zhetisay, a town in the south of Kazakhstan, and today I study in Almaty. I turn my friends' ideas into working web products with the help of AI.",
     "hero.cta": "See my journey",
 
     "about.title": "About me",
@@ -38,7 +44,7 @@ const I18N = {
     "about.photoChild.cap": "The little batyr — where it all started",
 
     "edu.title": "Education",
-    "edu.intro": "My road, like a caravan, goes from Zhetisay to Almaty.",
+    "edu.intro": "From Zhetisay to Almaty.",
     "edu.school.years": "until 2024",
     "edu.school.title": "School-gymnasium No. 1 named after M. Gorky",
     "edu.school.text": "Zhetisay, Turkistan region. Graduated in 2024 with honours (red certificate).",
@@ -47,7 +53,7 @@ const I18N = {
     "edu.kbtu.text": "Almaty. Major: Information Systems, 3rd year.",
 
     "subj.title": "Completed subjects",
-    "subj.intro": "Like the kerege and uyks hold up a yurt, these subjects hold up what I know.",
+    "subj.intro": "Subjects that shaped how I think about software.",
     "subj.s1.t": "Statistics",
     "subj.s1.d": "Most things follow a bell-shaped curve: values near the average are the most common and become rarer the further they are from it. I also learned that any event whose probability is not zero has to be taken into account.",
     "subj.s2.t": "Algorithms and Data Structures",
@@ -71,7 +77,7 @@ const I18N = {
     "proj.p2.video": "Promo video of Knowledge & Education",
 
     "hob.title": "Hobbies & activities",
-    "hob.intro": "In the evening the jailau gathers around the alty bakan — here is what fills my free time.",
+    "hob.intro": "What fills my free time.",
     "hob.h1.t": "Series & anime",
     "hob.h1.d": "Series and anime are my favourite way to rest; I also read manga and comics.",
     "hob.h2.t": "Music",
@@ -97,10 +103,16 @@ const I18N = {
     "contact.privacy.text": "This website does not use cookies, analytics or forms and does not collect any visitor data. The selected language is stored only in your browser (localStorage). Photos and texts belong to Azat Toltay and may not be reused without permission.",
 
     "footer.text": "© 2026 Azat Toltay. Photos and texts belong to the author.",
-    "footer.built": "Built with Claude Code · illustrations are original SVG"
+    "footer.built": "Built with Claude Code · HTML, CSS, JavaScript"
   },
 
   ru: {
+    "ui.theme": "Переключить светлую / тёмную тему",
+    "ui.close": "Закрыть",
+    "ui.watch": "Смотреть демо",
+    "ui.copy": "Скопировать e-mail",
+    "ui.copied": "E-mail скопирован",
+    "ui.copyFail": "Не удалось скопировать — выделите адрес вручную",
     "meta.title": "Азат Толтай — From Jailau to Code",
     "meta.description": "Личный сайт Азата Толтая — студента КБТУ по специальности «Информационные системы» и будущего AI-инженера.",
     "nav.skip": "Перейти к содержимому",
@@ -119,7 +131,7 @@ const I18N = {
     "hero.greeting": "Привет, я",
     "hero.name": "Азат Толтай",
     "hero.role": "Студент КБТУ, «Информационные системы» · будущий AI-инженер",
-    "hero.intro": "Я из Жетысая — города на юге Казахстана, а сейчас учусь в Алматы. С помощью AI превращаю идеи друзей в работающие веб-продукты. Листайте вниз — моя история раскроется, как один день на джайляу.",
+    "hero.intro": "Я из Жетысая — города на юге Казахстана, а сейчас учусь в Алматы. С помощью AI превращаю идеи друзей в работающие веб-продукты.",
     "hero.cta": "Мой путь",
 
     "about.title": "Обо мне",
@@ -137,7 +149,7 @@ const I18N = {
     "about.photoChild.cap": "Маленький батыр — с этого всё началось",
 
     "edu.title": "Образование",
-    "edu.intro": "Мой путь, как караван, ведёт из Жетысая в Алматы.",
+    "edu.intro": "Из Жетысая в Алматы.",
     "edu.school.years": "до 2024",
     "edu.school.title": "Школа-гимназия №1 имени М. Горького",
     "edu.school.text": "Жетысай, Туркестанская область. Окончил в 2024 году с отличием (красный аттестат).",
@@ -146,7 +158,7 @@ const I18N = {
     "edu.kbtu.text": "Алматы. Специальность: Информационные системы, 3 курс.",
 
     "subj.title": "Пройденные предметы",
-    "subj.intro": "Как кереге и уыки держат юрту, так эти предметы держат мои знания.",
+    "subj.intro": "Предметы, которые сформировали моё понимание разработки.",
     "subj.s1.t": "Статистика",
     "subj.s1.d": "Многое подчиняется колоколообразной кривой: значения около среднего встречаются чаще всего и становятся реже по мере удаления от него. Ещё я понял, что любое событие с ненулевой вероятностью нужно учитывать.",
     "subj.s2.t": "Алгоритмы и структуры данных",
@@ -170,7 +182,7 @@ const I18N = {
     "proj.p2.video": "Промо-видео проекта Knowledge & Education",
 
     "hob.title": "Хобби и активности",
-    "hob.intro": "Вечером джайляу собирается у алты бакан — вот чем наполнено моё свободное время.",
+    "hob.intro": "Чем наполнено моё свободное время.",
     "hob.h1.t": "Сериалы и аниме",
     "hob.h1.d": "Сериалы и аниме — мой любимый отдых; ещё читаю мангу и комиксы.",
     "hob.h2.t": "Музыка",
@@ -196,10 +208,16 @@ const I18N = {
     "contact.privacy.text": "Этот сайт не использует cookie, аналитику и формы и не собирает данные посетителей. Выбранный язык хранится только в вашем браузере (localStorage). Фото и тексты принадлежат Азату Толтаю и не могут использоваться без разрешения.",
 
     "footer.text": "© 2026 Азат Толтай. Фото и тексты принадлежат автору.",
-    "footer.built": "Сделано с помощью Claude Code · иллюстрации — оригинальные SVG"
+    "footer.built": "Сделано с помощью Claude Code · HTML, CSS, JavaScript"
   },
 
   kk: {
+    "ui.theme": "Ашық / қараңғы теманы ауыстыру",
+    "ui.close": "Жабу",
+    "ui.watch": "Демоны көру",
+    "ui.copy": "E-mail көшіру",
+    "ui.copied": "E-mail көшірілді",
+    "ui.copyFail": "Көшіру мүмкін болмады — мекенжайды қолмен белгілеңіз",
     "meta.title": "Азат Толтай — From Jailau to Code",
     "meta.description": "Азат Толтайдың жеке сайты: ҚБТУ «Ақпараттық жүйелер» мамандығының студенті, болашақ AI-инженер.",
     "nav.skip": "Негізгі мазмұнға өту",
@@ -218,7 +236,7 @@ const I18N = {
     "hero.greeting": "Сәлем, мен",
     "hero.name": "Азат Толтай",
     "hero.role": "ҚБТУ «Ақпараттық жүйелер» студенті · болашақ AI-инженер",
-    "hero.intro": "Мен Қазақстанның оңтүстігіндегі Жетісай қаласынанмын, қазір Алматыда оқимын. Достарымның идеяларын AI көмегімен жұмыс істейтін веб-өнімдерге айналдырамын. Төмен қарай жылжытыңыз — менің жолым жайлаудағы бір күн сияқты ашылады.",
+    "hero.intro": "Мен Қазақстанның оңтүстігіндегі Жетісай қаласынанмын, қазір Алматыда оқимын. Достарымның идеяларын AI көмегімен жұмыс істейтін веб-өнімдерге айналдырамын.",
     "hero.cta": "Жолымды көру",
 
     "about.title": "Мен туралы",
@@ -236,7 +254,7 @@ const I18N = {
     "about.photoChild.cap": "Кішкентай батыр — бәрі осыдан басталды",
 
     "edu.title": "Білім",
-    "edu.intro": "Менің жолым керуен сияқты — Жетісайдан Алматыға дейін.",
+    "edu.intro": "Жетісайдан Алматыға дейін.",
     "edu.school.years": "2024 жылға дейін",
     "edu.school.title": "М. Горький атындағы №1 мектеп-гимназия",
     "edu.school.text": "Жетісай, Түркістан облысы. 2024 жылы үздік аттестатпен (қызыл аттестат) бітірдім.",
@@ -245,7 +263,7 @@ const I18N = {
     "edu.kbtu.text": "Алматы. Мамандық: Ақпараттық жүйелер, 3-курс.",
 
     "subj.title": "Оқыған пәндерім",
-    "subj.intro": "Кереге мен уық киіз үйді ұстап тұрғандай, бұл пәндер менің білімімді ұстап тұр.",
+    "subj.intro": "Бағдарламалық жасақтама туралы ойлауымды қалыптастырған пәндер.",
     "subj.s1.t": "Статистика",
     "subj.s1.d": "Көп нәрсе қоңырау тәрізді қисыққа бағынады: орташа мәнге жақын мәндер ең жиі кездеседі, ал одан алыстаған сайын азая береді. Ықтималдығы нөлге тең емес кез келген оқиғаны есепке алу керек екенін де түсіндім.",
     "subj.s2.t": "Алгоритмдер мен деректер құрылымдары",
@@ -269,7 +287,7 @@ const I18N = {
     "proj.p2.video": "Knowledge & Education жобасының промо-видеосы",
 
     "hob.title": "Хобби мен белсенділік",
-    "hob.intro": "Кешке жайлау алты бақанның басына жиналады — менің бос уақытым осылармен өтеді.",
+    "hob.intro": "Бос уақытым осылармен өтеді.",
     "hob.h1.t": "Сериал мен аниме",
     "hob.h1.d": "Сериалдар мен аниме — демалудың сүйікті түрі; манга мен комикс те оқимын.",
     "hob.h2.t": "Музыка",
@@ -295,6 +313,6 @@ const I18N = {
     "contact.privacy.text": "Бұл сайт cookie, аналитика немесе форма қолданбайды және келушілер туралы ешқандай дерек жинамайды. Таңдалған тіл тек сіздің браузеріңізде (localStorage) сақталады. Суреттер мен мәтіндер Азат Толтайға тиесілі, оларды рұқсатсыз қолдануға болмайды.",
 
     "footer.text": "© 2026 Азат Толтай. Суреттер мен мәтіндер авторға тиесілі.",
-    "footer.built": "Claude Code көмегімен жасалды · иллюстрациялар — түпнұсқа SVG"
+    "footer.built": "Claude Code көмегімен жасалды · HTML, CSS, JavaScript"
   }
 };

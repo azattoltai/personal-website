@@ -16,7 +16,7 @@
 | C-11 | Activities | Small trade business (snacks, goods from China), presentation design service, concert volunteering | Azat | ✓ | ✓ | ✓ |
 | C-12 | Future | Plans to become an AI engineer | Azat | ✓ | ✓ | ✓ |
 | C-13 | Contact | KBTU e-mail `a_toltay@kbtu.kz`, GitHub `github.com/azattoltai`, privacy statement | Azat | ✓ | ✓ | ✓ |
-| C-14 | All | SVG illustrations (jailau, horses, yurt, shanyrak, alty bakan, caravan, steppe night) and ornaments | Original SVG created in this repo with Claude Code; MIT | — | — | — |
+| C-14 | All | SVG icons (sun, moon, play, copy, arrow) and the qoshqar-müiz ornament logo | Original SVG created in this repo with Claude Code; MIT | — | — | — |
 | C-15 | All | Fonts | System font stack (no external fonts) | — | — | — |
 
 No external icons, stock photos, certificates or third-party media are used.

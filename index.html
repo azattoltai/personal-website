@@ -5,312 +5,165 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Azat Toltay — From Jailau to Code</title>
   <meta name="description" content="Personal website of Azat Toltay, Information Systems student at KBTU and future AI engineer from Zhetisay.">
-  <meta name="theme-color" content="#0b3d6e">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Apply the saved theme before the first paint to avoid a flash */
+    (function () {
+      try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+    })();
+  </script>
 </head>
-<body data-scene="jailau">
+<body>
   <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
 
-  <!-- Reusable SVG symbols: ornament, horse, yurt, camel -->
   <svg class="sr-defs" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="qoshqar" viewBox="0 0 100 100">
-        <path d="M50 96 V58 M50 58 C50 40 30 42 24 30 C18 18 30 6 42 12 C52 17 47 31 37 28 M50 58 C50 40 70 42 76 30 C82 18 70 6 58 12 C48 17 53 31 63 28 M50 74 C40 74 34 82 26 80 M50 74 C60 74 66 82 74 80" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="horse" viewBox="0 0 120 90">
-        <path d="M25 34 C30 26 50 26 70 28 C76 22 82 12 90 8 L98 6 L100 10 C104 12 108 18 106 22 L99 23 C96 26 92 32 88 36 C88 44 86 50 84 54 L85 84 L80 84 L78 57 L74 57 L74 84 L69 84 L68 57 C58 59 46 59 40 57 L38 84 L33 84 L33 59 L30 59 L28 84 L23 84 L24 54 C22 48 22 42 25 34 Z"/>
-        <path d="M26 36 C16 40 11 54 14 66 C18 57 21 49 28 43 Z"/>
-        <path d="M72 28 C78 20 84 12 92 8 L90 14 C86 18 82 24 78 30 Z" opacity=".55"/>
-      </symbol>
-      <symbol id="yurt" viewBox="0 0 200 140">
-        <path d="M14 70 H186 V134 H14 Z" fill="#f7f1e3" stroke="#7a5a37" stroke-width="2"/>
-        <path d="M6 72 C40 50 60 30 84 22 Q100 17 116 22 C140 30 160 50 194 72 Z" fill="#efe4cc" stroke="#7a5a37" stroke-width="2"/>
-        <path d="M30 62 L100 22 L170 62 M60 46 L100 22 L140 46" fill="none" stroke="#8c2f1b" stroke-width="2" opacity=".6"/>
-        <rect x="86" y="12" width="28" height="9" rx="4" fill="#8c2f1b"/>
-        <path d="M14 86 H186" stroke="#8c2f1b" stroke-width="7"/>
-        <path d="M14 86 H186" stroke="#d4a017" stroke-width="2" stroke-dasharray="6 6"/>
-        <rect x="84" y="94" width="32" height="40" fill="#8c2f1b"/>
-        <rect x="89" y="99" width="22" height="31" fill="none" stroke="#d4a017" stroke-width="2"/>
-        <path d="M100 104 C94 110 94 116 100 122 C106 116 106 110 100 104 Z" fill="#d4a017"/>
-      </symbol>
-      <symbol id="camel" viewBox="0 0 120 100">
-        <path d="M18 50 C20 40 30 34 38 36 C42 24 50 20 56 30 C60 22 70 22 72 34 C78 34 84 36 88 40 C92 30 96 20 100 16 L108 14 L110 20 C106 22 102 28 100 36 C98 44 94 50 90 54 L90 92 L85 92 L84 62 L80 62 L80 92 L75 92 L74 62 C60 64 46 64 36 62 L34 92 L29 92 L29 64 L26 64 L24 92 L19 92 L20 58 C18 56 17 53 18 50 Z"/>
-      </symbol>
-      <pattern id="kerege" width="70" height="70" patternUnits="userSpaceOnUse">
-        <path d="M0 0 L70 70 M70 0 L0 70" stroke="#a0703c" stroke-width="6"/>
-        <circle cx="35" cy="35" r="4" fill="#5a3418"/>
-        <circle cx="0" cy="0" r="4" fill="#5a3418"/><circle cx="70" cy="0" r="4" fill="#5a3418"/>
-        <circle cx="0" cy="70" r="4" fill="#5a3418"/><circle cx="70" cy="70" r="4" fill="#5a3418"/>
-      </pattern>
-      <pattern id="ornStrip" width="80" height="40" patternUnits="userSpaceOnUse">
-        <use href="#qoshqar" x="20" y="0" width="40" height="40" color="#d4a017"/>
-      </pattern>
-    </defs>
+    <symbol id="qoshqar" viewBox="0 0 100 100">
+      <path d="M50 96 V58 M50 58 C50 40 30 42 24 30 C18 18 30 6 42 12 C52 17 47 31 37 28 M50 58 C50 40 70 42 76 30 C82 18 70 6 58 12 C48 17 53 31 63 28 M50 74 C40 74 34 82 26 80 M50 74 C60 74 66 82 74 80" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
-  <!-- Background scenes: one is visible at a time, chosen by the section on screen -->
-  <div class="scenery" aria-hidden="true">
-    <!-- 1. Jailau at dawn -->
-    <svg class="scene is-active" data-for="jailau" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
-      <defs>
-        <linearGradient id="skyJ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d6fa3"/><stop offset=".55" stop-color="#f5b971"/><stop offset="1" stop-color="#fde7c4"/></linearGradient>
-      </defs>
-      <rect width="1600" height="900" fill="url(#skyJ)"/>
-      <circle class="sun" cx="1180" cy="520" r="90" fill="#ffd36b"/>
-      <g class="clouds" fill="#fff" opacity=".7"><ellipse cx="300" cy="180" rx="120" ry="26"/><ellipse cx="380" cy="160" rx="80" ry="24"/><ellipse cx="1300" cy="230" rx="140" ry="24"/></g>
-      <path d="M0 560 L180 380 L300 470 L470 300 L640 480 L820 340 L980 470 L1150 330 L1330 470 L1460 380 L1600 480 V900 H0 Z" fill="#5f7fa6"/>
-      <path d="M470 300 L430 340 L470 330 L500 345 Z M820 340 L790 368 L825 360 L850 372 Z M1150 330 L1115 362 L1150 352 L1180 366 Z" fill="#fff"/>
-      <path d="M0 640 C300 560 520 610 800 590 C1080 570 1300 610 1600 580 V900 H0 Z" fill="#7fa35a"/>
-      <path d="M0 720 C340 670 700 700 1000 690 C1250 680 1450 700 1600 690 V900 H0 Z" fill="#5b7f3a"/>
-      <use href="#yurt" x="240" y="560" width="140" height="98"/>
-      <g fill="#3b2a1e"><use href="#horse" x="760" y="660" width="150" height="112"/><use href="#horse" x="980" y="690" width="120" height="90"/><use href="#horse" x="-1300" y="700" width="110" height="82" transform="scale(-1 1)"/></g>
-    </svg>
-
-    <!-- 2. Yurt by day -->
-    <svg class="scene" data-for="yurt" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
-      <defs><linearGradient id="skyY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb4e3"/><stop offset="1" stop-color="#e3f3fb"/></linearGradient></defs>
-      <rect width="1600" height="900" fill="url(#skyY)"/>
-      <circle cx="260" cy="170" r="60" fill="#ffe08a"/>
-      <g class="clouds" fill="#fff" opacity=".85"><ellipse cx="700" cy="150" rx="130" ry="28"/><ellipse cx="1350" cy="120" rx="110" ry="24"/></g>
-      <path d="M0 540 L200 420 L380 500 L560 380 L760 500 L980 400 L1200 500 L1400 420 L1600 500 V900 H0 Z" fill="#7a96b8"/>
-      <path d="M0 640 C400 590 800 620 1600 600 V900 H0 Z" fill="#7fae4f"/>
-      <path d="M0 760 C500 720 1100 740 1600 730 V900 H0 Z" fill="#6a9a40"/>
-      <use href="#yurt" x="860" y="400" width="560" height="392"/>
-      <use href="#yurt" x="380" y="560" width="220" height="154"/>
-      <g fill="#3b2a1e"><use href="#horse" x="140" y="680" width="140" height="105"/></g>
-      <g fill="#f2d14b"><circle cx="300" cy="820" r="6"/><circle cx="660" cy="840" r="6"/><circle cx="760" cy="800" r="5"/><circle cx="1480" cy="830" r="6"/></g>
-      <g fill="#e0645a"><circle cx="520" cy="850" r="6"/><circle cx="820" cy="860" r="5"/><circle cx="1540" cy="800" r="5"/></g>
-    </svg>
-
-    <!-- 3. Caravan road: Zhetisay → Almaty -->
-    <svg class="scene" data-for="caravan" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
-      <defs><linearGradient id="skyC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a756"/><stop offset="1" stop-color="#fbe4b8"/></linearGradient></defs>
-      <rect width="1600" height="900" fill="url(#skyC)"/>
-      <path d="M980 520 L1120 360 L1220 440 L1360 300 L1500 440 L1600 380 V600 H980 Z" fill="#8a7aa8"/>
-      <path d="M1360 300 L1330 334 L1362 326 L1392 338 Z M1120 360 L1095 390 L1122 382 L1145 392 Z" fill="#fff"/>
-      <g fill="#6c5d8a"><rect x="1180" y="500" width="30" height="80"/><rect x="1220" y="470" width="24" height="110"/><rect x="1255" y="510" width="40" height="70"/><rect x="1310" y="430" width="16" height="150"/><path d="M1318 400 L1312 430 H1324 Z"/><rect x="1340" y="490" width="34" height="90"/><rect x="1385" y="520" width="44" height="60"/></g>
-      <path d="M0 600 C300 560 600 600 900 570 C1200 540 1400 590 1600 570 V900 H0 Z" fill="#e0b46c"/>
-      <path d="M0 700 C400 650 800 700 1600 660 V900 H0 Z" fill="#cf9a52"/>
-      <path d="M-20 880 C300 800 700 760 1000 680 C1150 640 1250 600 1300 585" fill="none" stroke="#a8743c" stroke-width="26" stroke-linecap="round" opacity=".6"/>
-      <path d="M-20 880 C300 800 700 760 1000 680 C1150 640 1250 600 1300 585" fill="none" stroke="#f4d9a0" stroke-width="3" stroke-dasharray="18 16"/>
-      <g fill="#5a3a22" class="caravan"><use href="#camel" x="180" y="690" width="150" height="125"/><use href="#camel" x="380" y="660" width="130" height="108"/><use href="#camel" x="560" y="640" width="110" height="92"/><use href="#camel" x="730" y="620" width="92" height="77"/></g>
-      <text x="90" y="860" font-size="26" fill="#5a3a22" font-family="Georgia, serif" opacity=".8">Zhetisay</text>
-      <text x="1260" y="620" font-size="26" fill="#3f3460" font-family="Georgia, serif" opacity=".8">Almaty</text>
-    </svg>
-
-    <!-- 4. Inside the yurt: kerege and uyks -->
-    <svg class="scene" data-for="kerege" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-      <rect width="1600" height="900" fill="#4a2a16"/>
-      <rect y="380" width="1600" height="420" fill="#c58b4e"/>
-      <rect y="380" width="1600" height="420" fill="url(#kerege)"/>
-      <g stroke="#b9824a" stroke-width="10">
-        <line x1="800" y1="40" x2="0" y2="380"/><line x1="800" y1="40" x2="200" y2="380"/><line x1="800" y1="40" x2="400" y2="380"/><line x1="800" y1="40" x2="600" y2="380"/><line x1="800" y1="40" x2="800" y2="380"/><line x1="800" y1="40" x2="1000" y2="380"/><line x1="800" y1="40" x2="1200" y2="380"/><line x1="800" y1="40" x2="1400" y2="380"/><line x1="800" y1="40" x2="1600" y2="380"/>
-      </g>
-      <circle cx="800" cy="40" r="110" fill="#87b8dd" stroke="#8c2f1b" stroke-width="18"/>
-      <g stroke="#8c2f1b" stroke-width="10"><line x1="690" y1="40" x2="910" y2="40"/><line x1="800" y1="-70" x2="800" y2="150"/><line x1="725" y1="-35" x2="875" y2="115"/><line x1="875" y1="-35" x2="725" y2="115"/></g>
-      <rect y="380" width="1600" height="22" fill="#8c2f1b"/>
-      <rect y="800" width="1600" height="100" fill="#8c2f1b"/>
-      <rect y="812" width="1600" height="40" fill="url(#ornStrip)"/>
-    </svg>
-
-    <!-- 5. Bazaar -->
-    <svg class="scene" data-for="bazaar" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
-      <defs>
-        <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8794a"/><stop offset="1" stop-color="#fbd38d"/></linearGradient>
-        <pattern id="awning" width="60" height="10" patternUnits="userSpaceOnUse"><rect width="30" height="10" fill="#c0392b"/><rect x="30" width="30" height="10" fill="#f7f1e3"/></pattern>
-        <pattern id="awning2" width="60" height="10" patternUnits="userSpaceOnUse"><rect width="30" height="10" fill="#0b3d6e"/><rect x="30" width="30" height="10" fill="#d4a017"/></pattern>
-      </defs>
-      <rect width="1600" height="900" fill="url(#skyB)"/>
-      <circle cx="1350" cy="300" r="80" fill="#ffd98a" opacity=".9"/>
-      <path d="M0 640 H1600 V900 H0 Z" fill="#c98b54"/>
-      <path d="M0 640 H1600" stroke="#a66b3c" stroke-width="6"/>
-      <g>
-        <path d="M120 420 L420 420 L460 500 L80 500 Z" fill="url(#awning)"/><rect x="100" y="500" width="340" height="150" fill="#7a4a2a"/><rect x="100" y="560" width="340" height="18" fill="#5c3720"/>
-        <g fill="#e8b23a"><circle cx="150" cy="545" r="14"/><circle cx="180" cy="545" r="14"/><circle cx="210" cy="545" r="14"/></g><g fill="#c0392b"><circle cx="300" cy="545" r="13"/><circle cx="328" cy="545" r="13"/><circle cx="356" cy="545" r="13"/></g>
-        <path d="M600 380 L960 380 L1010 470 L550 470 Z" fill="url(#awning2)"/><rect x="570" y="470" width="420" height="180" fill="#6b3f22"/>
-        <g fill="#f7f1e3" stroke="#8c2f1b" stroke-width="3"><rect x="600" y="500" width="80" height="60"/><rect x="700" y="500" width="80" height="60"/><rect x="800" y="500" width="80" height="60"/><rect x="900" y="500" width="70" height="60"/></g>
-        <path d="M1120 440 L1440 440 L1480 520 L1080 520 Z" fill="url(#awning)"/><rect x="1100" y="520" width="360" height="130" fill="#7a4a2a"/>
-        <g fill="#5b7f3a"><circle cx="1150" cy="560" r="16"/><circle cx="1190" cy="560" r="16"/></g><g fill="#f2d14b"><circle cx="1300" cy="560" r="15"/><circle cx="1340" cy="560" r="15"/><circle cx="1380" cy="560" r="15"/></g>
-      </g>
-      <path d="M0 260 C300 320 600 320 800 280 C1000 240 1300 250 1600 300" fill="none" stroke="#5c3720" stroke-width="3"/>
-      <g class="lanterns" fill="#ffcf6b"><circle cx="200" cy="300" r="12"/><circle cx="420" cy="314" r="12"/><circle cx="640" cy="305" r="12"/><circle cx="900" cy="262" r="12"/><circle cx="1150" cy="262" r="12"/><circle cx="1400" cy="282" r="12"/></g>
-    </svg>
-
-    <!-- 6. Alty bakan in the evening -->
-    <svg class="scene" data-for="altybakan" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
-      <defs><linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e2457"/><stop offset=".7" stop-color="#b8637a"/><stop offset="1" stop-color="#f1a77a"/></linearGradient></defs>
-      <rect width="1600" height="900" fill="url(#skyA)"/>
-      <circle cx="1320" cy="220" r="60" fill="#fdf1c7"/>
-      <path d="M0 700 C400 670 900 690 1600 670 V900 H0 Z" fill="#2f3d2a"/>
-      <g stroke="#6b4423" stroke-width="12" stroke-linecap="round">
-        <line x1="640" y1="820" x2="720" y2="420"/><line x1="800" y1="820" x2="720" y2="420"/><line x1="720" y1="840" x2="720" y2="420"/>
-        <line x1="1000" y1="820" x2="1080" y2="420"/><line x1="1160" y1="820" x2="1080" y2="420"/><line x1="1080" y1="840" x2="1080" y2="420"/>
-        <line x1="700" y1="420" x2="1100" y2="420"/>
-      </g>
-      <g class="swing">
-        <line x1="860" y1="420" x2="860" y2="700" stroke="#d9c19a" stroke-width="5"/><line x1="940" y1="420" x2="940" y2="700" stroke="#d9c19a" stroke-width="5"/>
-        <rect x="845" y="696" width="110" height="16" rx="4" fill="#8c2f1b"/>
-      </g>
-      <use href="#yurt" x="120" y="560" width="260" height="182"/>
-      <g class="fire"><path d="M470 820 C450 790 470 760 490 740 C495 770 520 780 510 820 Z" fill="#ff9d3b"/><path d="M482 820 C475 800 485 785 495 775 C500 795 508 805 500 820 Z" fill="#ffe08a"/></g>
-      <path d="M440 826 L540 812 M445 812 L535 828" stroke="#4a2a16" stroke-width="8" stroke-linecap="round"/>
-    </svg>
-
-    <!-- 7. Night steppe -->
-    <svg class="scene" data-for="night" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
-      <defs><linearGradient id="skyN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050f24"/><stop offset="1" stop-color="#173a63"/></linearGradient></defs>
-      <rect width="1600" height="900" fill="url(#skyN)"/>
-      <ellipse cx="800" cy="300" rx="900" ry="120" fill="#fff" opacity=".05" transform="rotate(-12 800 300)"/>
-      <g class="stars" fill="#fff"><!--STARS--></g>
-      <circle cx="1250" cy="160" r="54" fill="#f6efd1"/><circle cx="1275" cy="145" r="50" fill="#0a1a36"/>
-      <path d="M0 720 C400 690 900 710 1600 690 V900 H0 Z" fill="#0d1f12"/>
-      <g opacity=".95"><use href="#yurt" x="560" y="520" width="300" height="210" style="filter:brightness(.35)"/></g>
-      <rect x="687" y="654" width="46" height="57" fill="#ffcf6b" opacity=".9"/>
-      <g fill="#02060c"><use href="#horse" x="1000" y="640" width="140" height="105"/><use href="#horse" x="1160" y="660" width="120" height="90"/></g>
-    </svg>
-
-    <!-- 8. Dastarkhan -->
-    <svg class="scene" data-for="dastarkhan" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
-      <rect width="1600" height="900" fill="#3a1d10"/>
-      <rect width="1600" height="900" fill="url(#kerege)" opacity=".25"/>
-      <rect y="0" width="1600" height="40" fill="url(#ornStrip)"/>
-      <path d="M0 640 H1600 V900 H0 Z" fill="#8c2f1b"/>
-      <rect y="660" width="1600" height="40" fill="url(#ornStrip)" opacity=".8"/>
-      <ellipse cx="800" cy="740" rx="560" ry="90" fill="#6b3416"/>
-      <ellipse cx="800" cy="726" rx="540" ry="80" fill="#f7f1e3"/>
-      <ellipse cx="800" cy="726" rx="500" ry="66" fill="none" stroke="#d4a017" stroke-width="4" stroke-dasharray="14 10"/>
-      <g fill="#0b3d6e" stroke="#d4a017" stroke-width="3"><path d="M520 700 h60 a30 22 0 0 1 -60 0 Z"/><path d="M1020 700 h60 a30 22 0 0 1 -60 0 Z"/><path d="M640 740 h60 a30 22 0 0 1 -60 0 Z"/><path d="M900 744 h60 a30 22 0 0 1 -60 0 Z"/></g>
-      <g fill="#c98b3c"><circle cx="760" cy="712" r="12"/><circle cx="786" cy="706" r="12"/><circle cx="772" cy="690" r="12"/><circle cx="800" cy="722" r="12"/><circle cx="820" cy="700" r="12"/><circle cx="812" cy="682" r="11"/></g>
-      <path d="M1180 700 C1180 650 1260 650 1260 700 Z M1260 670 L1300 650 M1170 680 C1150 670 1150 700 1170 700" fill="#b8b8c0" stroke="#7d7d86" stroke-width="4"/>
-      <g class="steam" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"><path d="M550 680 C540 660 560 650 550 630"/><path d="M1050 680 C1040 660 1060 650 1050 630"/><path d="M1220 640 C1210 620 1230 610 1220 590"/></g>
-    </svg>
-  </div>
-
   <header class="site-header">
-    <a class="logo" href="#hero"><svg class="logo-mark" aria-hidden="true"><use href="#qoshqar"/></svg><span>Azat Toltay</span></a>
-    <nav class="nav" id="nav" aria-label="Main">
-      <ul>
-        <li><a href="#hero" data-i18n="nav.home">Home</a></li>
-        <li><a href="#about" data-i18n="nav.about">About</a></li>
-        <li><a href="#education" data-i18n="nav.education">Education</a></li>
-        <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
-        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
-        <li><a href="#hobbies" data-i18n="nav.hobbies">Hobbies</a></li>
-        <li><a href="#future" data-i18n="nav.future">Future</a></li>
-        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-      </ul>
-    </nav>
-    <div class="lang" role="group" data-i18n-attr="aria-label:nav.lang" aria-label="Choose language">
-      <button type="button" data-lang="kk" lang="kk">ҚАЗ</button>
-      <button type="button" data-lang="ru" lang="ru">РУС</button>
-      <button type="button" data-lang="en" lang="en" aria-pressed="true">ENG</button>
+    <div class="header-inner">
+      <a class="logo" href="#hero"><svg class="logo-mark" aria-hidden="true"><use href="#qoshqar"/></svg><span>Azat Toltay</span></a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <ul>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="#education" data-i18n="nav.education">Education</a></li>
+          <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#hobbies" data-i18n="nav.hobbies">Hobbies</a></li>
+          <li><a href="#future" data-i18n="nav.future">Future</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="controls">
+        <div class="lang" role="group" data-i18n-attr="aria-label:nav.lang" aria-label="Choose language">
+          <button type="button" data-lang="kk" lang="kk">ҚАЗ</button>
+          <button type="button" data-lang="ru" lang="ru">РУС</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="true">ENG</button>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" data-i18n-attr="aria-label:ui.theme;title:ui.theme" aria-label="Switch light / dark theme">
+          <svg class="i-sun"><use href="#i-sun"/></svg><svg class="i-moon"><use href="#i-moon"/></svg>
+        </button>
+        <button class="icon-btn burger" type="button" aria-controls="nav" aria-expanded="false" data-i18n-attr="aria-label:nav.menu" aria-label="Menu"><span></span><span></span></button>
+      </div>
     </div>
-    <button class="burger" type="button" aria-controls="nav" aria-expanded="false" data-i18n-attr="aria-label:nav.menu" aria-label="Menu"><span></span><span></span><span></span></button>
   </header>
 
   <main id="main">
-    <!-- 1. Hero -->
-    <section id="hero" class="section hero" data-scene="jailau">
-      <div class="panel hero-panel">
+    <!-- Hero -->
+    <section id="hero" class="hero">
+      <div class="wrap">
+        <img class="avatar" src="assets/img/azat-now.jpg" width="720" height="934" data-i18n-attr="alt:about.photoNow.alt" alt="Azat Toltay today, a mirror selfie in an olive shirt-jacket">
         <p class="eyebrow" data-i18n="hero.greeting">Hello, I'm</p>
         <h1 data-i18n="hero.name">Azat Toltay</h1>
-        <p class="brand">From Jailau to Code</p>
+        <p class="tagline">From Jailau to Code<span class="cursor" aria-hidden="true"></span></p>
         <p class="role" data-i18n="hero.role">Information Systems student at KBTU · future AI engineer</p>
-        <p data-i18n="hero.intro">I come from Zhetisay, a town in the south of Kazakhstan, and today I study in Almaty. I turn my friends' ideas into working web products with the help of AI. Scroll down — my story unfolds like a day on the jailau.</p>
-        <a class="btn" href="#about" data-i18n="hero.cta">See my journey</a>
+        <p class="intro" data-i18n="hero.intro">I come from Zhetisay, a town in the south of Kazakhstan, and today I study in Almaty. I turn my friends' ideas into working web products with the help of AI.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#projects" data-i18n="nav.projects">Projects</a>
+          <a class="btn" href="#contact" data-i18n="nav.contact">Contact</a>
+        </div>
       </div>
     </section>
 
-    <!-- 2. About -->
-    <section id="about" class="section" data-scene="yurt" aria-labelledby="about-title">
-      <div class="panel">
+    <!-- About -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="wrap">
+        <p class="label">01</p>
         <h2 id="about-title" data-i18n="about.title">About me</h2>
-        <div class="about-grid">
-          <div class="photos">
-            <figure class="photo">
-              <img src="assets/img/azat-now.jpg" width="720" height="934" loading="lazy" data-i18n-attr="alt:about.photoNow.alt" alt="Azat Toltay today, a mirror selfie in an olive shirt-jacket">
-              <figcaption data-i18n="about.photoNow.cap">Today</figcaption>
-            </figure>
-            <figure class="photo photo--child">
-              <img src="assets/img/azat-child.jpg" width="600" height="800" loading="lazy" data-i18n-attr="alt:about.photoChild.alt" alt="Azat as a little boy wearing a toy batyr helmet and armour">
-              <figcaption data-i18n="about.photoChild.cap">The little batyr — where it all started</figcaption>
-            </figure>
-          </div>
-          <div>
-            <p data-i18n="about.p1">My name is Azat.</p>
-            <p data-i18n="about.p2">In my free time…</p>
+        <div class="about">
+          <div class="about-text">
+            <p data-i18n="about.p1"></p>
+            <p data-i18n="about.p2"></p>
             <dl class="facts">
               <div><dt data-i18n="about.f1.label">From</dt><dd data-i18n="about.f1.value">Zhetisay</dd></div>
               <div><dt data-i18n="about.f2.label">Now</dt><dd data-i18n="about.f2.value">Almaty, KBTU</dd></div>
               <div><dt data-i18n="about.f3.label">Into</dt><dd data-i18n="about.f3.value">AI engineering</dd></div>
             </dl>
           </div>
+          <figure class="child">
+            <img src="assets/img/azat-child.jpg" width="600" height="800" loading="lazy" data-i18n-attr="alt:about.photoChild.alt" alt="Azat as a little boy wearing a toy batyr helmet and armour">
+            <figcaption data-i18n="about.photoChild.cap">The little batyr — where it all started</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- 3. Education -->
-    <section id="education" class="section" data-scene="caravan" aria-labelledby="edu-title">
-      <div class="panel">
+    <!-- Education -->
+    <section id="education" class="section" aria-labelledby="edu-title">
+      <div class="wrap">
+        <p class="label">02</p>
         <h2 id="edu-title" data-i18n="edu.title">Education</h2>
-        <p class="lead" data-i18n="edu.intro">My road, like a caravan, goes from Zhetisay to Almaty.</p>
+        <p class="muted" data-i18n="edu.intro">From Zhetisay to Almaty.</p>
         <ol class="timeline">
           <li>
-            <span class="when" data-i18n="edu.school.years">until 2024</span>
-            <h3 data-i18n="edu.school.title">School-gymnasium No. 1 named after M. Gorky</h3>
-            <p data-i18n="edu.school.text">Zhetisay, Turkistan region. Graduated in 2024 with honours (red certificate).</p>
+            <span class="when" data-i18n="edu.kbtu.years">2024 — now</span>
+            <div><h3 data-i18n="edu.kbtu.title">Kazakh-British Technical University (KBTU)</h3><p data-i18n="edu.kbtu.text"></p></div>
           </li>
           <li>
-            <span class="when" data-i18n="edu.kbtu.years">2024 — now</span>
-            <h3 data-i18n="edu.kbtu.title">Kazakh-British Technical University (KBTU)</h3>
-            <p data-i18n="edu.kbtu.text">Almaty. Major: Information Systems, 3rd year.</p>
+            <span class="when" data-i18n="edu.school.years">until 2024</span>
+            <div><h3 data-i18n="edu.school.title">School-gymnasium No. 1 named after M. Gorky</h3><p data-i18n="edu.school.text"></p></div>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- 4. Subjects -->
-    <section id="subjects" class="section" data-scene="kerege" aria-labelledby="subj-title">
-      <div class="panel">
+    <!-- Subjects -->
+    <section id="subjects" class="section" aria-labelledby="subj-title">
+      <div class="wrap">
+        <p class="label">03</p>
         <h2 id="subj-title" data-i18n="subj.title">Completed subjects</h2>
-        <p class="lead" data-i18n="subj.intro">Like the kerege and uyks hold up a yurt, these subjects hold up what I know.</p>
-        <ul class="cards">
-          <li class="card"><h3 data-i18n="subj.s1.t">Statistics</h3><p data-i18n="subj.s1.d"></p></li>
-          <li class="card"><h3 data-i18n="subj.s2.t">Algorithms and Data Structures</h3><p data-i18n="subj.s2.d"></p></li>
-          <li class="card"><h3 data-i18n="subj.s3.t">Principles of Programming</h3><p data-i18n="subj.s3.d"></p></li>
-          <li class="card"><h3 data-i18n="subj.s4.t">Databases</h3><p data-i18n="subj.s4.d"></p></li>
-          <li class="card"><h3 data-i18n="subj.s5.t">Calculus</h3><p data-i18n="subj.s5.d"></p></li>
-          <li class="card"><h3 data-i18n="subj.s6.t">Web Programming</h3><p data-i18n="subj.s6.d"></p></li>
+        <p class="muted" data-i18n="subj.intro"></p>
+        <ul class="list">
+          <li><h3 data-i18n="subj.s1.t">Statistics</h3><p data-i18n="subj.s1.d"></p></li>
+          <li><h3 data-i18n="subj.s2.t">Algorithms and Data Structures</h3><p data-i18n="subj.s2.d"></p></li>
+          <li><h3 data-i18n="subj.s3.t">Principles of Programming</h3><p data-i18n="subj.s3.d"></p></li>
+          <li><h3 data-i18n="subj.s4.t">Databases</h3><p data-i18n="subj.s4.d"></p></li>
+          <li><h3 data-i18n="subj.s5.t">Calculus</h3><p data-i18n="subj.s5.d"></p></li>
+          <li><h3 data-i18n="subj.s6.t">Web Programming</h3><p data-i18n="subj.s6.d"></p></li>
         </ul>
       </div>
     </section>
 
-    <!-- 5. Projects -->
-    <section id="projects" class="section" data-scene="bazaar" aria-labelledby="proj-title">
-      <div class="panel">
+    <!-- Projects -->
+    <section id="projects" class="section" aria-labelledby="proj-title">
+      <div class="wrap">
+        <p class="label">04</p>
         <h2 id="proj-title" data-i18n="proj.title">Projects</h2>
-        <p class="lead" data-i18n="proj.intro">I like to bring my friends' ideas to life. Two projects I am proud of:</p>
+        <p class="muted" data-i18n="proj.intro"></p>
         <div class="projects">
           <article class="project">
-            <video controls muted playsinline preload="none" poster="assets/img/slidecraft-poster.jpg" width="540" height="960" data-i18n-attr="aria-label:proj.p1.video" aria-label="Promo video of SlideCraft">
-              <source src="assets/video/slidecraft.mp4" type="video/mp4">
-            </video>
+            <button class="thumb" type="button" data-video="assets/video/slidecraft.mp4" data-i18n-attr="aria-label:proj.p1.video" aria-label="Promo video of SlideCraft">
+              <img src="assets/img/slidecraft-poster.jpg" width="540" height="960" loading="lazy" alt="">
+              <span class="play"><svg><use href="#i-play"/></svg><span data-i18n="ui.watch">Watch demo</span></span>
+            </button>
             <div class="project-body">
               <h3>SlideCraft</h3>
               <p data-i18n="proj.p1.text"></p>
-              <p class="tech">React · TypeScript · Tailwind CSS · Node.js · Telegram Bot API</p>
-              <a class="btn btn--small" href="https://slide-craft.infinityfreeapp.com" target="_blank" rel="noopener noreferrer" data-i18n="proj.p1.link">Open website</a>
+              <ul class="tags"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Node.js</li><li>Telegram Bot API</li></ul>
+              <a class="link" href="https://slide-craft.infinityfreeapp.com" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.p1.link">Open website</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
           </article>
           <article class="project">
-            <video controls muted playsinline preload="none" poster="assets/img/kande-poster.jpg" width="540" height="960" data-i18n-attr="aria-label:proj.p2.video" aria-label="Promo video of Knowledge &amp; Education">
-              <source src="assets/video/kande.mp4" type="video/mp4">
-            </video>
+            <button class="thumb" type="button" data-video="assets/video/kande.mp4" data-i18n-attr="aria-label:proj.p2.video" aria-label="Promo video of Knowledge &amp; Education">
+              <img src="assets/img/kande-poster.jpg" width="540" height="960" loading="lazy" alt="">
+              <span class="play"><svg><use href="#i-play"/></svg><span data-i18n="ui.watch">Watch demo</span></span>
+            </button>
             <div class="project-body">
               <h3>Knowledge &amp; Education</h3>
               <p data-i18n="proj.p2.text"></p>
-              <p class="tech">React · TypeScript · Node.js</p>
+              <ul class="tags"><li>React</li><li>TypeScript</li><li>Node.js</li></ul>
               <p class="note" data-i18n="proj.p2.note">Private project — the code is not public.</p>
             </div>
           </article>
@@ -318,55 +171,72 @@
       </div>
     </section>
 
-    <!-- 6. Hobbies & activities -->
-    <section id="hobbies" class="section" data-scene="altybakan" aria-labelledby="hob-title">
-      <div class="panel">
+    <!-- Hobbies -->
+    <section id="hobbies" class="section" aria-labelledby="hob-title">
+      <div class="wrap">
+        <p class="label">05</p>
         <h2 id="hob-title" data-i18n="hob.title">Hobbies &amp; activities</h2>
-        <p class="lead" data-i18n="hob.intro"></p>
-        <ul class="cards cards--hobby">
-          <li class="card"><span class="icon" aria-hidden="true">🎬</span><h3 data-i18n="hob.h1.t">Series &amp; anime</h3><p data-i18n="hob.h1.d"></p></li>
-          <li class="card"><span class="icon" aria-hidden="true">🪕</span><h3 data-i18n="hob.h2.t">Music</h3><p data-i18n="hob.h2.d"></p></li>
-          <li class="card"><span class="icon" aria-hidden="true">🛒</span><h3 data-i18n="hob.h3.t">Small business</h3><p data-i18n="hob.h3.d"></p></li>
-          <li class="card"><span class="icon" aria-hidden="true">📊</span><h3 data-i18n="hob.h4.t">Services for students</h3><p data-i18n="hob.h4.d"></p></li>
-          <li class="card"><span class="icon" aria-hidden="true">🎤</span><h3 data-i18n="hob.h5.t">Volunteering</h3><p data-i18n="hob.h5.d"></p></li>
+        <p class="muted" data-i18n="hob.intro"></p>
+        <ul class="bento">
+          <li class="tile tile--wide"><span class="emoji" aria-hidden="true">🛒</span><h3 data-i18n="hob.h3.t">Small business</h3><p data-i18n="hob.h3.d"></p></li>
+          <li class="tile"><span class="emoji" aria-hidden="true">🎬</span><h3 data-i18n="hob.h1.t">Series &amp; anime</h3><p data-i18n="hob.h1.d"></p></li>
+          <li class="tile"><span class="emoji" aria-hidden="true">🪕</span><h3 data-i18n="hob.h2.t">Music</h3><p data-i18n="hob.h2.d"></p></li>
+          <li class="tile"><span class="emoji" aria-hidden="true">📊</span><h3 data-i18n="hob.h4.t">Services for students</h3><p data-i18n="hob.h4.d"></p></li>
+          <li class="tile"><span class="emoji" aria-hidden="true">🎤</span><h3 data-i18n="hob.h5.t">Volunteering</h3><p data-i18n="hob.h5.d"></p></li>
         </ul>
       </div>
     </section>
 
-    <!-- 7. Future -->
-    <section id="future" class="section" data-scene="night" aria-labelledby="fut-title">
-      <div class="panel">
+    <!-- Future -->
+    <section id="future" class="section" aria-labelledby="fut-title">
+      <div class="wrap">
+        <p class="label">06</p>
         <h2 id="fut-title" data-i18n="fut.title">Future plans</h2>
         <p data-i18n="fut.p1"></p>
-        <ul class="goals">
+        <ol class="goals">
           <li data-i18n="fut.g1"></li>
           <li data-i18n="fut.g2"></li>
           <li data-i18n="fut.g3"></li>
-        </ul>
+        </ol>
       </div>
     </section>
 
-    <!-- 8. Contact -->
-    <section id="contact" class="section" data-scene="dastarkhan" aria-labelledby="contact-title">
-      <div class="panel">
+    <!-- Contact -->
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="label">07</p>
         <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
         <p data-i18n="contact.p">Want to work together or have a question? Write to me:</p>
-        <div class="contact-links">
-          <a class="btn" href="mailto:a_toltay@kbtu.kz"><span data-i18n="contact.email">Write an e-mail</span> · a_toltay@kbtu.kz</a>
-          <a class="btn btn--ghost" href="https://github.com/azattoltai" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.github">GitHub</span> · azattoltai</a>
+        <div class="contact">
+          <a class="email" href="mailto:a_toltay@kbtu.kz">a_toltay@kbtu.kz</a>
+          <button class="icon-btn copy" type="button" data-copy="a_toltay@kbtu.kz" data-i18n-attr="aria-label:ui.copy;title:ui.copy" aria-label="Copy e-mail"><svg><use href="#i-copy"/></svg></button>
         </div>
-        <h3 data-i18n="contact.privacy.title">Privacy</h3>
-        <p class="privacy" data-i18n="contact.privacy.text"></p>
+        <div class="actions">
+          <a class="btn btn--primary" href="mailto:a_toltay@kbtu.kz" data-i18n="contact.email">Write an e-mail</a>
+          <a class="btn" href="https://github.com/azattoltai" target="_blank" rel="noopener noreferrer">GitHub · azattoltai</a>
+        </div>
+        <div class="privacy">
+          <h3 data-i18n="contact.privacy.title">Privacy</h3>
+          <p data-i18n="contact.privacy.text"></p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <svg class="orn-line" aria-hidden="true"><rect width="100%" height="40" fill="url(#ornStrip)"/></svg>
-    <p data-i18n="footer.text">© 2026 Azat Toltay. Photos and texts belong to the author.</p>
-    <p class="small" data-i18n="footer.built">Built with Claude Code · illustrations are original SVG</p>
+    <div class="wrap">
+      <p data-i18n="footer.text">© 2026 Azat Toltay. Photos and texts belong to the author.</p>
+      <p data-i18n="footer.built">Built with Claude Code · HTML, CSS, JavaScript</p>
+    </div>
   </footer>
 
+  <dialog class="video-dialog" aria-labelledby="video-dialog-title">
+    <h2 id="video-dialog-title" class="sr-only"></h2>
+    <button class="icon-btn dialog-close" type="button" data-i18n-attr="aria-label:ui.close" aria-label="Close">✕</button>
+    <video controls playsinline preload="none"></video>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite"></div>
   <a class="to-top" href="#hero" data-i18n-attr="aria-label:nav.top" aria-label="Back to top">↑</a>
 
   <script src="js/i18n.js"></script>

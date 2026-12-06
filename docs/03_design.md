@@ -3,16 +3,18 @@
 ## 1. Sitemap
 One page, eight sections reached by anchors (`#hero … #contact`). Source: `diagrams/sitemap.mmd`.
 
-| Anchor | Section | Scene (background) | Content IDs |
+| Anchor | Section | Layout (iteration 2) | Content IDs |
 |---|---|---|---|
-| `#hero` | Hero | Jailau at dawn: mountains, grass, horses | C-01 |
-| `#about` | About | Yurt (kiiz ui) with shanyrak | C-02, C-03, C-04 |
-| `#education` | Education | Caravan road from Zhetisay to Almaty | C-05, C-06 |
-| `#subjects` | Subjects | Kerege lattice and uyk poles — "structure of knowledge" | C-07 |
-| `#projects` | Projects | Bazaar / trade road | C-08, C-09 |
-| `#hobbies` | Hobbies & Activities | Alty bakan swing in the evening | C-10, C-11 |
-| `#future` | Future | Night steppe sky with stars | C-12 |
-| `#contact` | Contact | Dastarkhan (hospitality) | C-13 |
+| `#hero` | Hero | Round avatar, name, mono tagline with cursor, 2 buttons | C-01, C-03 |
+| `#about` | About | Text + facts list, childhood photo | C-02, C-04 |
+| `#education` | Education | Two-row timeline | C-05, C-06 |
+| `#subjects` | Subjects | Two-column list | C-07 |
+| `#projects` | Projects | Cards with video thumbnail → dialog | C-08, C-09 |
+| `#hobbies` | Hobbies & Activities | Bento grid | C-10, C-11 |
+| `#future` | Future | Numbered goals | C-12 |
+| `#contact` | Contact | Large e-mail + copy button, privacy box | C-13 |
+
+Iteration 1 used a full-screen Kazakh-ornament illustration behind every section (jailau, yurt, caravan, kerege, bazaar, alty bakan, night steppe, dastarkhan); it was replaced in iteration 2 (see DD-06).
 
 ## 2. Wireframes
 - Desktop: `wireframes/desktop.svg` (+ `desktop.png`)
@@ -41,9 +43,11 @@ There is no server code and no database, so the attack surface is minimal (NFR-0
 
 **Storage.** Only `localStorage["lang"]`. No cookies, no forms, no server storage.
 
-**Scenes.** Each section has `data-scene="jailau|yurt|…"`. When a section is ≥ 50 % visible, `SceneController` sets `document.body.dataset.scene`; CSS variables (`--sky`, `--ground`, `--accent`, `--gold`) change with a 0.8 s transition. With `prefers-reduced-motion: reduce` transitions are disabled.
+**Theme.** Colours are CSS variables. The default follows `prefers-color-scheme`; the theme button sets `<html data-theme="light|dark">` and saves it in `localStorage["theme"]`. A small inline script in `<head>` applies the saved theme before the first paint (no flash).
 
-**Colour palette** (Kazakh ornament): deep blue `#0b3d6e` (sky, flag), gold `#d4a017` (sun, ornament), felt white `#f7f1e3` (yurt), red-brown `#8c2f1b` (carpet, tus kiiz), steppe green `#5b7f3a`.
+**Modern features.** Scroll progress bar; active menu item via IntersectionObserver; reveal-on-scroll; View Transitions API for language/theme switch (with fallback); native `<dialog>` for project videos (Esc, backdrop click, focus return); Clipboard API to copy the e-mail with an `aria-live` toast. Everything is disabled or instant with `prefers-reduced-motion: reduce`.
+
+**Palette (iteration 2):** neutral background `#fafaf7` / `#0e0f11`, text `#16161a` / `#ececec`, one accent — steppe gold `#a8740a` (light) / `#e3b04b` (dark). The qoshqar-müiz ornament remains only as the logo mark — a small reference to Kazakh culture.
 
 ## 5. Design decisions and trade-offs
 | ID | Decision | Alternatives | Trade-off / reason |
@@ -51,8 +55,9 @@ There is no server code and no database, so the attack surface is minimal (NFR-0
 | DD-01 | **One page with sections** instead of a multi-page site | 8 HTML pages; SPA with router | + simple to build, explain and test; language switch keeps position; the scroll story needs one continuous page. − one longer HTML file, less granular page titles (mitigated with active-section highlight). |
 | DD-02 | **Client-side i18n with JSON-like dictionaries** (`data-i18n`) | Three copies of the page (`/kk/`, `/ru/`, `/en/`); PHP server-side translation | + one markup, content in one file, instant switch without reload, translations cannot drift structurally. − search engines see only the default English HTML; text flashes if JS is slow (mitigated: English fallback in HTML, small dictionary). |
 | DD-03 | **Vanilla HTML/CSS/JS, no framework** | React + Vite (used in SlideCraft); Bootstrap/Tailwind | + no build step, works on InfinityFree directly, every line can be explained at the demo, small download. − more manual code for components; no ready UI kit. |
-| DD-04 | **Inline SVG illustrations** instead of photos/stock images | Stock photos of yurts and horses; AI-generated raster images | + original (no copyright), sharp at any size, light, colours controlled by CSS variables. − drawing detailed scenes takes more time; style is simplified. |
-| DD-05 | **mailto link instead of a contact form** | PHP form with e-mail sending | + no personal data stored, no spam/injection risk, no validation code. − visitor needs a mail client (GitHub link as alternative). |
+| DD-04 | **Inline SVG icons and ornament** instead of icon fonts/images | Icon library from a CDN; PNG icons | + original (no copyright), sharp at any size, inherit theme colour, no external requests. − each icon is drawn by hand. |
+| DD-05 | **mailto link + copy button instead of a contact form** | PHP form with e-mail sending | + no personal data stored, no spam/injection risk, no validation code. − visitor needs a mail client (copy button and GitHub link as alternatives). |
+| DD-06 | **Minimal design instead of illustrated scroll scenes** (iteration 2) | Keep the 8 full-screen Kazakh scenes | + content is in focus, faster load (8 large SVG scenes removed), easier to read on mobile, light/dark theme possible. − less "wow" effect and less national atmosphere (kept as the ornament logo and gold accent). |
 
 ## 6. Reuse and licences
 | Reused element | Source | Licence |

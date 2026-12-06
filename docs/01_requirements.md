@@ -1,7 +1,7 @@
 # T1. Requirements baseline and Agile plan
 
 ## 1. Vision
-"From Jailau to Code" is a one-page personal website that tells the story of Azat Toltay — from Zhetisay in the south of Kazakhstan to KBTU and a future in AI engineering — through scenes of traditional Kazakh life (jailau, yurt, caravan, alty bakan, night steppe).
+"From Jailau to Code" is a minimal one-page personal website that tells the story of Azat Toltay — from Zhetisay in the south of Kazakhstan to KBTU and a future in AI engineering. (Iteration 1 used Kazakh-ornament scroll scenes; iteration 2 switched to a minimal modern design — see §10.)
 
 ## 2. Target audience and user goals
 | Audience | Goal on the site |
@@ -12,7 +12,7 @@
 | Clients of small services (presentations) | See SlideCraft and get a contact |
 
 ## 3. Scope
-**In scope:** one static page with 8 sections (Hero, About, Education, Subjects, Projects, Hobbies & Activities, Future, Contact); Kazakh / Russian / English; desktop and mobile; Kazakh ornament scroll scenes; two project demo videos; privacy statement; deployment on InfinityFree over HTTPS.
+**In scope:** one static page with 8 sections (Hero, About, Education, Subjects, Projects, Hobbies & Activities, Future, Contact); Kazakh / Russian / English; desktop and mobile; light/dark theme; two project demo videos in a dialog; copy-to-clipboard e-mail; privacy statement; deployment on InfinityFree over HTTPS.
 
 **Exclusions:** authentication and private areas; database; contact form with server storage (a `mailto:` link is used instead); blog; CMS; paid hosting or domain; additional languages.
 
@@ -45,8 +45,10 @@
 | FR-08 | The Hobbies & Activities section shows interests, small business experience and volunteering. |
 | FR-09 | The Future section describes study and career plans (AI engineering). |
 | FR-10 | The Contact section gives an e-mail link, GitHub link and a short privacy statement. |
-| FR-11 | The background scene and ornament colours change when the visitor scrolls into a new section. |
-| FR-12 | A "back to top" control and the active section highlight in the menu help orientation. |
+| FR-11 | The visitor can switch between light and dark theme; by default the system preference is used and the choice is remembered. |
+| FR-12 | A scroll progress bar, the active section highlight in the menu and a "back to top" control help orientation. |
+| FR-13 | Project demo videos open in a modal dialog that can be closed with the button, Esc or a click outside; focus returns to the project card. |
+| FR-14 | The e-mail address can be copied with one click; a toast confirms the result. |
 
 ## 7. Non-functional requirements
 | ID | Category | Requirement |
@@ -79,9 +81,9 @@
 **US-05 (P1)** As a mobile visitor, I want a readable layout and menu so that I can use the site on my phone.
 - AC-07 Given a 375 px wide screen, When I open the site, Then there is no horizontal scroll and the burger menu opens and closes all section links.
 
-**US-06 (P2)** As a visitor, I want to feel the Kazakh atmosphere so that the site is memorable.
-- AC-08 Given I scroll from one section to the next, When the new section enters the screen, Then the background scene and accent colours change smoothly.
-- AC-09 Given my system has "reduce motion" on, When I scroll, Then scenes change without animation.
+**US-06 (P2)** As a visitor, I want a clean, comfortable design with light and dark themes so that I can read the site in any conditions.
+- AC-08 Given my system uses dark mode, When I open the site, Then it opens in the dark theme; When I press the theme button, Then the theme switches and is remembered on the next visit.
+- AC-09 Given my system has "reduce motion" on, When I scroll or switch language/theme, Then no animations are played.
 
 **US-07 (P1)** As a visitor, I want to contact Azat safely so that I can write to him without seeing unnecessary personal data.
 - AC-10 Given I am in Contact, When I click the e-mail button, Then my mail app opens with Azat's address, and no phone number or address is shown anywhere on the site.
@@ -97,9 +99,9 @@
 | 2 | i18n dictionaries KK/RU/EN + switcher + memory | US-01, FR-02, FR-03 | 1 |
 | 3 | Real content: education, subjects, projects, hobbies, future, contact | US-02, US-03, US-04, US-07 | 1 |
 | 4 | Responsive layout + burger menu | US-05, NFR-01 | 1 |
-| 5 | Kazakh ornament design system (colours, borders, dividers) | US-06 | 1 |
-| 6 | Scroll scenes with SVG illustrations | US-06, FR-11 | 2 |
-| 7 | Project videos (compressed, lazy) | US-04, NFR-06 | 2 |
+| 5 | Kazakh ornament design system (colours, borders, dividers) | US-06 | 1 (replaced in 2) |
+| 6 | Minimal redesign: light/dark theme, progress bar, View Transitions | US-06, FR-11, FR-12 | 2 |
+| 7 | Project videos in a dialog (compressed, loaded on demand), copy e-mail | US-04, FR-13, FR-14, NFR-06 | 2 |
 | 8 | Accessibility pass, reduced motion, active menu, back to top | US-08, FR-12, NFR-03 | 2 |
 | 9 | Deployment to InfinityFree + HTTPS | NFR-05 | 2 |
 | 10 | Agentic review fixes, tests, release v1.0 | all | 2 |
@@ -108,5 +110,5 @@
 | Iteration | Dates | Goal | Result / changes after checkpoint |
 |---|---|---|---|
 | 0 | 01.12 | Requirements, privacy, design (Checkpoints #01–#02) | Decided: one-page site instead of multi-page (simpler to explain and maintain); no login; sensitive stories omitted (see T2). |
-| 1 | 02.12 | Working trilingual prototype with content (Checkpoint #03) | _to be filled after the prototype review_ |
-| 2 | 03.12–05.12 | Scenes, media, accessibility, deployment, tests, review (Checkpoints #04–#05) | _to be filled after the quality review_ |
+| 1 | 01.12 | Working trilingual prototype with content and Kazakh-ornament scroll scenes (Checkpoint #03) | Prototype worked in all 3 languages, but the full-screen illustrated scenes made the page heavy and distracted from the content. After review I decided to switch to a minimal style. |
+| 2 | 06.12 | Minimal modern redesign, media dialog, accessibility, deployment, tests, review (Checkpoints #04–#05) | Removed 8 SVG scenes; added light/dark theme, scroll progress, video dialog, copy e-mail, View Transitions. Content and i18n structure unchanged (only scene-related sentences removed). |

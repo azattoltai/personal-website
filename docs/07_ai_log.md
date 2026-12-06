@@ -15,8 +15,8 @@ Full prompts and responses are exported from the Claude Code transcript into `03
 | 2 | 01.12.2026 | Planning | "Ask me everything about the site — how it works, design, etc., then we make a plan" | Questionnaire; decisions: Claude Code, one-page, Kazakh ornament style, no login | I asked for a simple, explainable structure → one-page instead of multi-page | My own decision |
 | 3 | 01.12.2026 | Requirements & design | My full personal information + "let's start" | `01_requirements.md`, `02_content_privacy.md`, `03_design.md`, diagrams, wireframes, README, AGENTS.md | Agent proposed to omit discount trick, scholarship loss and essay writing — **accepted**; confirmed demo data in the video and childhood photo | Checked every content item against my answers |
 | 4 | 01.12.2026 | Implementation | "Yes, let's start" (create the GitHub repo and build T4 from AGENTS.md + docs/01–03) | `index.html` (8 sections, 8 SVG scenes), `js/i18n.js`, `js/main.js`, `css/style.css`, compressed videos, favicon | Corner ornaments overlapped the greeting text; mobile menu was semi-transparent over content — both fixed after browser check. Subjects Databases / Calculus / Web Programming descriptions written by AI — **must be confirmed by me** | Checked in browser at 1280×800 and 375×812, all 3 languages, no console errors, no horizontal scroll |
-| 5 | | Testing / debugging | | | | |
-| 6 | | Refactoring | | | | |
+| 5 | 06.12.2026 | Refactoring / redesign | "Let's change the design to a minimal style with modern features" | New `index.html`, `css/style.css`, `js/main.js`: light/dark theme, progress bar, video `<dialog>`, copy e-mail + toast, View Transitions, bento grid | Removed 8 SVG scenes and scene-related sentences in all 3 languages; updated FR-11..FR-14, US-06, AC-08/09, DD-06 | Browser check: 1280×800 + 375×812, KK/RU/EN, dark/light, dialog open/close, no console errors, no horizontal scroll |
+| 6 | | Testing / debugging | | | | |
 | 7 | | Agentic review | | | | |
 
 ## Agentic review results

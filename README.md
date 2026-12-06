@@ -4,7 +4,7 @@ Personal website of Azat Toltay, 3rd-year Information Systems student at KBTU an
 Built for Software Engineering TSIS #01 ("Vibe-Coded Personal Website") with Claude Code as the AI coding assistant.
 
 - Languages: Kazakh, Russian, English
-- Style: Kazakh ornament, scroll story about life on the jailau
+- Style: minimal, light/dark theme, steppe-gold accent and a Kazakh ornament logo
 - Stack: HTML, CSS, vanilla JavaScript (no frameworks, no build step)
 - Hosting: InfinityFree (HTTPS subdomain) — URL: _added at launch_
 
@@ -31,4 +31,4 @@ python3 -m http.server 8000
 | `AGENTS.md` | instructions for AI coding agents |
 
 ## License
-Code: MIT. Photos and personal text: © Azat Toltay, all rights reserved. Illustrations are original SVG made in this repository.
+Code: MIT. Photos and personal text: © Azat Toltay, all rights reserved. Icons are original SVG made in this repository.
