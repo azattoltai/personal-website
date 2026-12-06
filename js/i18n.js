@@ -71,7 +71,8 @@ const I18N = {
     "proj.p1.link": "Open website",
     "proj.p1.video": "Promo video of SlideCraft",
     "proj.p2.text": "A platform for curators of offline lessons: students, schedule, payments, homework, news and messages. Only curators can register — each gets a separate workspace and adds their own students; a student logs in with a personal code (name plus three random digits). It started as a project for a tutor I know.",
-    "proj.p2.link": "Source code on GitHub",
+    "proj.p2.guest": "Guest code for the demo:",
+    "proj.p2.link": "Open live demo",
     "proj.p2.video": "Promo video of Knowledge & Education",
 
     "hob.title": "Hobbies & activities",
@@ -174,7 +175,8 @@ const I18N = {
     "proj.p1.link": "Открыть сайт",
     "proj.p1.video": "Промо-видео проекта SlideCraft",
     "proj.p2.text": "Платформа для кураторов офлайн-уроков: ученики, расписание, оплаты, домашние задания, новости и сообщения. Регистрироваться могут только кураторы — каждый получает отдельное пространство и сам добавляет учеников; ученик входит по личному коду (имя и три случайные цифры). Проект начался как платформа для знакомого куратора.",
-    "proj.p2.link": "Исходный код на GitHub",
+    "proj.p2.guest": "Гостевой код для демо:",
+    "proj.p2.link": "Открыть демо",
     "proj.p2.video": "Промо-видео проекта Knowledge & Education",
 
     "hob.title": "Хобби и активности",
@@ -277,7 +279,8 @@ const I18N = {
     "proj.p1.link": "Сайтты ашу",
     "proj.p1.video": "SlideCraft жобасының промо-видеосы",
     "proj.p2.text": "Офлайн сабақ кураторларына арналған платформа: оқушылар, кесте, төлемдер, үй жұмыстары, жаңалықтар мен хабарламалар. Тек кураторлар ғана тіркеле алады — әрқайсысы жеке кеңістік алып, оқушыларын өзі қосады; оқушы жеке кодпен кіреді (аты және үш кездейсоқ сан). Жоба таныс кураторға арналған платформа ретінде басталды.",
-    "proj.p2.link": "Бастапқы код GitHub-та",
+    "proj.p2.guest": "Демоға арналған қонақ коды:",
+    "proj.p2.link": "Демоны ашу",
     "proj.p2.video": "Knowledge & Education жобасының промо-видеосы",
 
     "hob.title": "Хобби мен белсенділік",

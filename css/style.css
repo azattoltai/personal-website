@@ -1,13 +1,13 @@
 /* Azat Toltay personal site — minimal design (iteration 2)
    Light / dark themes via CSS variables; one accent colour (steppe gold) */
 :root {
-  --bg: #fafaf7;
+  --bg: #f7f7f2;
   --surface: #ffffff;
-  --text: #16161a;
-  --muted: #5f5f66;
-  --line: #e6e4dc;
-  --accent: #a8740a;          /* steppe gold, 4.6:1 on --bg */
-  --accent-soft: #f4ead2;
+  --text: #14201a;
+  --muted: #55635b;
+  --line: #e2e6df;
+  --accent: #047857;          /* meadow green, 5.3:1 on --bg */
+  --accent-soft: #e3f1ea;
   --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
   --radius: 14px;
   --header-h: 60px;
@@ -18,15 +18,15 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0e0f11; --surface: #16181b; --text: #ececec; --muted: #a0a0a8;
-    --line: #26282d; --accent: #e3b04b; --accent-soft: #2a2315;
+    --bg: #0c1411; --surface: #121c18; --text: #e4ece7; --muted: #9fb0a6;
+    --line: #22302a; --accent: #34d399; --accent-soft: #12261e;
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0e0f11; --surface: #16181b; --text: #ececec; --muted: #a0a0a8;
-  --line: #26282d; --accent: #e3b04b; --accent-soft: #2a2315;
+  --bg: #0c1411; --surface: #121c18; --text: #e4ece7; --muted: #9fb0a6;
+  --line: #22302a; --accent: #34d399; --accent-soft: #12261e;
   --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
   color-scheme: dark;
 }
@@ -68,10 +68,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .site-header.is-scrolled { border-bottom-color: var(--line); }
 .header-inner { max-width: 1100px; height: 100%; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 16px; }
-.logo { display: flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 650; white-space: nowrap; }
-.logo-mark { width: 22px; height: 22px; color: var(--accent); }
 
-.nav { margin-left: auto; }
+.nav { margin-left: -10px; }
+.controls { margin-left: auto; }
 .nav ul { display: flex; gap: 2px; }
 .nav a { display: block; padding: 6px 10px; border-radius: 8px; font-size: .92rem; color: var(--muted); text-decoration: none; transition: color .2s, background .2s; }
 .nav a:hover { color: var(--text); background: var(--accent-soft); }
@@ -107,7 +106,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .nav ul { flex-direction: column; padding: 8px 12px 14px; }
   .nav a { padding: 12px 10px; font-size: 1rem; }
 }
-@media (max-width: 400px) { .logo span { display: none; } }
 
 /* ---------- Hero ---------- */
 .hero { padding: clamp(56px, 12vh, 120px) 0 40px; }
@@ -121,7 +119,7 @@ h1 { font-size: clamp(2.6rem, 8vw, 4.4rem); font-weight: 750; letter-spacing: -.
 .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .95rem; background: var(--surface); transition: transform .2s, border-color .2s, background .2s; }
 .btn:hover { transform: translateY(-1px); border-color: var(--text); }
 .btn--primary { background: var(--text); color: var(--bg); border-color: var(--text); }
-.btn--primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn--primary:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 
 /* ---------- Sections ---------- */
 .section { padding: 72px 0; border-top: 1px solid var(--line); }
@@ -166,7 +164,8 @@ h3 { font-size: 1.05rem; font-weight: 650; margin-bottom: 4px; }
 .link { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--accent); }
 .link svg { width: 16px; height: 16px; transition: transform .2s; }
 .link:hover svg { transform: translate(2px, -2px); }
-.note { font-style: italic; font-size: .88rem !important; }
+.demo-code { font-size: .9rem !important; margin-bottom: 10px; }
+.demo-code code { font-family: var(--mono); padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--text); }
 
 /* Hobbies — bento grid */
 .bento { display: grid; gap: 12px; margin-top: 20px; }

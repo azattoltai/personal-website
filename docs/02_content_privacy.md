@@ -11,7 +11,7 @@
 | C-06 | Education | School-gymnasium No. 1 named after M. Gorky, Zhetisay, 2024, graduated with honours (red certificate) | Azat | ✓ | ✓ | ✓ |
 | C-07 | Subjects | Statistics, Databases, Algorithms & Data Structures, Calculus, Principles of Programming, Web Development — with "what I learned" | Azat's own words, edited | ✓ | ✓ | ✓ |
 | C-08 | Projects | SlideCraft — presentation studio site + Telegram bot; video `SlideCraft-promo.mp4`; public link slide-craft.infinityfreeapp.com | Azat's project and video | ✓ | ✓ | ✓ |
-| C-09 | Projects | Knowledge & Education — platform for curators: students, schedule, payments, homework; video `KandE.mp4`; link to the **public copy** github.com/azattoltai/curator-platform (no history, no real student data, curator-only registration) | Azat's project and video; data in the video is demo data (confirmed by Azat 01.12.2026) | ✓ | ✓ | ✓ |
+| C-09 | Projects | Knowledge & Education — platform for curators: students, schedule, payments, homework; video `KandE.mp4`; read-only **guest demo** (guest code GUEST2026, fictional students, changes are rejected by the server); the source repo is private | Azat's project and video; data in the video is demo data (confirmed by Azat 01.12.2026) | ✓ | ✓ | ✓ |
 | C-10 | Hobbies | Series, anime, manga, comics; plays ukulele and bayan | Azat | ✓ | ✓ | ✓ |
 | C-11 | Activities | Small trade business (snacks, goods from China), presentation design service, concert volunteering | Azat | ✓ | ✓ | ✓ |
 | C-12 | Future | Plans to become an AI engineer | Azat | ✓ | ✓ | ✓ |
@@ -38,7 +38,7 @@ No external icons, stock photos, certificates or third-party media are used.
 | How first-order discounts were obtained in the snack business (new accounts/numbers) | Omitted | Breaks store terms; publishing it would be unethical and harmful to reputation |
 | Writing essays/reports for other students | Omitted | Could be academic dishonesty; only presentation design is mentioned |
 | Name of the tutor who uses Knowledge & Education, students' names | Omitted | Other people's data; no permission |
-| Links to private repositories, admin codes | Omitted | Security. Instead a separate public copy (`curator-platform`) was made without git history, real student names, the tutor's name and the hard-coded admin code. |
+| Links to private repositories, admin codes | Omitted | Security. Instead a separate copy (`curator-platform`, private repo) was made without real student names, the tutor's name and the hard-coded admin code; visitors see only a read-only guest demo with invented data. Commit metadata uses the GitHub noreply e-mail instead of the personal Gmail. |
 | Telegram / Instagram personal accounts | Private | Not needed; e-mail and GitHub are enough |
 
 ## 3. Permissions for other people
