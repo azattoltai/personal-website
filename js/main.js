@@ -21,8 +21,10 @@
 
   /* Smooth visual change with the View Transitions API when available */
   function withTransition(update) {
-    if (document.startViewTransition && !reducedMotion()) document.startViewTransition(update);
-    else update();
+    if (document.startViewTransition && !reducedMotion()) {
+      // a quick second click skips the running transition: that rejection is expected, not an error
+      document.startViewTransition(update).ready.catch(() => {});
+    } else update();
   }
 
   const t = (key) => {
@@ -173,33 +175,11 @@
       lastTrigger = btn;
       dialogTitle.textContent = btn.getAttribute("aria-label");
       dialogVideo.src = btn.dataset.video;
-      addCaptions(btn.dataset.video);
       if (typeof dialog.showModal === "function") dialog.showModal();
       else { window.open(btn.dataset.video, "_blank", "noopener"); return; }
       dialogVideo.play().catch(() => { /* autoplay blocked: user presses play */ });
     });
   });
-  /* Captions in all three languages; the current site language is shown by default (WCAG 1.2.2) */
-  const CAPTION_LABELS = { kk: "Қазақша", ru: "Русский", en: "English" };
-  function addCaptions(videoSrc) {
-    dialogVideo.querySelectorAll("track").forEach((tr) => tr.remove());
-    const base = videoSrc.replace("assets/video/", "assets/captions/").replace(/\.mp4$/, "");
-    LANGS.forEach((lang) => {
-      const track = document.createElement("track");
-      track.kind = "captions";
-      track.srclang = lang;
-      track.label = CAPTION_LABELS[lang];
-      track.src = `${base}.${lang}.vtt`;
-      if (lang === currentLang) track.default = true;
-      dialogVideo.appendChild(track);
-    });
-    showCaptionTrack();
-  }
-  // browsers may auto-enable another track later (e.g. one matching the system language): keep exactly one
-  function showCaptionTrack() {
-    Array.from(dialogVideo.textTracks).forEach((tt) => { tt.mode = tt.language === currentLang ? "showing" : "disabled"; });
-  }
-  dialogVideo.addEventListener("loadedmetadata", showCaptionTrack);
   function closeDialog() { if (dialog.open) dialog.close(); }
   dialog.querySelector(".dialog-close").addEventListener("click", closeDialog);
   dialog.addEventListener("click", (e) => { if (e.target === dialog) closeDialog(); });

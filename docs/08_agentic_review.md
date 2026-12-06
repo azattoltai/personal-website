@@ -18,7 +18,7 @@ The agent returned 12 findings (R-01 … R-12). I checked each one in the code o
 | R-09 | Dead code: `#qoshqar` symbol, `assets/img/qoshqar.svg`, 4 unused i18n keys | **Accepted** | `grep` found no `<use href="#qoshqar">` and no reference to the file after the logo was removed. Deleted symbol, file and keys (now 91 keys × 3 languages, identical sets). |
 | R-10 | Comments/AGENTS.md/favicon still describe the old gold palette and logo | **Accepted** | Updated CSS comment, `AGENTS.md`; favicon recoloured to meadow green. |
 | R-12 | Hero waits for reveal animation → late LCP | **Accepted** | Lighthouse mobile Performance was **71** (below NFR-06 = 85). After excluding the hero from the reveal: **99–100**, LCP 1.7 s. Also `reducedMotion` is now read on every switch. |
-| R-06 | Section numbers read aloud; videos without captions | **Accepted** | Added `aria-hidden="true"` to the decorative numbers. Azat confirmed the promo videos have a Russian voice-over, so I added WebVTT captions in KK/RU/EN (`assets/captions/`). RU text was transcribed locally with faster-whisper (small) and checked by hand; EN/KK were translated with AI and must be checked by Azat before launch (task 5 requires a human translation review). The dialog shows the track of the current site language (T-24). |
+| R-06 | Section numbers read aloud; videos without captions | **Accepted (part)** | Added `aria-hidden="true"` to the decorative numbers. Captions: the promo videos have a short Russian voice-over. I prepared KK/RU/EN WebVTT captions and tested them, but as the site owner I decided not to publish them: the videos are short ads, the same information is written on the project cards in all three languages, and the voice-over is not essential to use the site. Recorded as a known limitation (WCAG 1.2.2) and a possible next improvement. |
 | R-07 | Contrast table; comment says 5.3:1 but real value is 5.1:1 | **Accepted** | Recomputed: accent `#047857` on `#f7f7f2` = 5.1:1 (AA). Comment corrected. |
 | R-02 | AC-05 says "plays muted inline", code opens a dialog with sound | **Corrected** | The agent suggested `muted = true`. That would hide the sound of the promo videos, and the dialog is the intended design (FR-13, iteration 2). I kept the behaviour and **rewrote AC-05** to match the dialog instead. |
 | R-05 | Theme button should expose `aria-pressed`, and `theme-color` should follow a manual theme | **Corrected** | `aria-pressed` with the label "Switch light / dark theme" would be contradictory (the label is an action, not a state), so I did not add it. I kept the second half: `<meta name="theme-color">` is now synced with the chosen theme (T-09). |
@@ -26,7 +26,7 @@ The agent returned 12 findings (R-01 … R-12). I checked each one in the code o
 | R-11 | Duplicated dark palette; use `light-dark()`; `.controls` declared 3× | **Rejected (part)** | `light-dark()` is not supported in Safari before 17.5, which breaks NFR-08 for older iPhones. I only merged the `.controls` declarations; the two dark blocks stay because one is for the system preference and one for the manual choice. |
 
 ## Summary
-- Accepted: **8** (R-01, R-03, R-04, R-06 incl. captions, R-07, R-09, R-10, R-12)
+- Accepted: **8** (R-01, R-03, R-04, R-06 in part, R-07, R-09, R-10, R-12)
 - Corrected: **2** (R-02, R-05)
 - Rejected: **2** (R-08, R-11)
 
