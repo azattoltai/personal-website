@@ -6,7 +6,7 @@ Built for Software Engineering TSIS #01 ("Vibe-Coded Personal Website") with Cla
 - Languages: Kazakh, Russian, English
 - Style: minimal, light/dark theme, steppe-gold accent and a Kazakh ornament logo
 - Stack: HTML, CSS, vanilla JavaScript (no frameworks, no build step)
-- Hosting: InfinityFree (HTTPS subdomain) — URL: _added at launch_
+- Hosting: InfinityFree (HTTPS subdomain) — URL: https://azat-toltay-page.gt.tc
 
 ## Run locally
 ```bash
