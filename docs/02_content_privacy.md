@@ -6,12 +6,12 @@
 | C-01 | Hero | Name, title "Information Systems student · future AI engineer", intro | Azat (text), translated with AI, reviewed by Azat | ✓ | ✓ | ✓ |
 | C-02 | About | Hometown Zhetisay, interests (series, anime, manga, AI engineering) | Azat | ✓ | ✓ | ✓ |
 | C-03 | About | Photo `azat-now.jpg` (current selfie) | Own photo, © Azat; EXIF/GPS removed | alt ✓ | alt ✓ | alt ✓ |
-| C-04 | About | Photo `azat-child.jpg` (Azat as a child in a toy batyr helmet) | Family photo of Azat himself (confirmed), published with his consent; metadata removed | alt ✓ | alt ✓ | alt ✓ |
+| C-04 | About | Childhood photo — removed in iteration 2 at the owner's request | — | — | — | — |
 | C-05 | Education | KBTU, Information Systems, 3rd year | Azat | ✓ | ✓ | ✓ |
 | C-06 | Education | School-gymnasium No. 1 named after M. Gorky, Zhetisay, 2024, graduated with honours (red certificate) | Azat | ✓ | ✓ | ✓ |
 | C-07 | Subjects | Statistics, Databases, Algorithms & Data Structures, Calculus, Principles of Programming, Web Development — with "what I learned" | Azat's own words, edited | ✓ | ✓ | ✓ |
 | C-08 | Projects | SlideCraft — presentation studio site + Telegram bot; video `SlideCraft-promo.mp4`; public link slide-craft.infinityfreeapp.com | Azat's project and video | ✓ | ✓ | ✓ |
-| C-09 | Projects | Knowledge & Education — platform for a tutor: students, schedule, payments, homework; video `KandE.mp4`; no link (private repo) | Azat's project and video; data in the video is demo data (confirmed by Azat 01.12.2026) | ✓ | ✓ | ✓ |
+| C-09 | Projects | Knowledge & Education — platform for curators: students, schedule, payments, homework; video `KandE.mp4`; link to the **public copy** github.com/azattoltai/curator-platform (no history, no real student data, curator-only registration) | Azat's project and video; data in the video is demo data (confirmed by Azat 01.12.2026) | ✓ | ✓ | ✓ |
 | C-10 | Hobbies | Series, anime, manga, comics; plays ukulele and bayan | Azat | ✓ | ✓ | ✓ |
 | C-11 | Activities | Small trade business (snacks, goods from China), presentation design service, concert volunteering | Azat | ✓ | ✓ | ✓ |
 | C-12 | Future | Plans to become an AI engineer | Azat | ✓ | ✓ | ✓ |
@@ -28,7 +28,8 @@ No external icons, stock photos, certificates or third-party media are used.
 | Hometown (city level: Zhetisay) | Public | General, part of the story |
 | University, major, year | Public | Required content |
 | School name and graduation year, "with honours" | Public | Required content; honours is an achievement, not a grade list |
-| Current photo, childhood photo | Public | Own photos, owner agrees; metadata stripped |
+| Current photo | Public | Own photo, owner agrees; metadata stripped |
+| Childhood photo | Omitted | Removed in iteration 2 — owner decided not to publish it |
 | KBTU e-mail | Public | Contact method required; university address, not personal |
 | GitHub profile | Public | Professional link |
 | Interests and hobbies | Public | Required content |
@@ -37,7 +38,7 @@ No external icons, stock photos, certificates or third-party media are used.
 | How first-order discounts were obtained in the snack business (new accounts/numbers) | Omitted | Breaks store terms; publishing it would be unethical and harmful to reputation |
 | Writing essays/reports for other students | Omitted | Could be academic dishonesty; only presentation design is mentioned |
 | Name of the tutor who uses Knowledge & Education, students' names | Omitted | Other people's data; no permission |
-| Links to private repositories, admin codes | Omitted | Security |
+| Links to private repositories, admin codes | Omitted | Security. Instead a separate public copy (`curator-platform`) was made without git history, real student names, the tutor's name and the hard-coded admin code. |
 | Telegram / Instagram personal accounts | Private | Not needed; e-mail and GitHub are enough |
 
 ## 3. Permissions for other people

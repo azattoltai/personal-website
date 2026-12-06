@@ -1,4 +1,4 @@
-/* From Jailau to Code — behaviour (iteration 2, minimal design)
+/* Personal site — behaviour (iteration 2, minimal design)
    LanguageController  KK/RU/EN switching, remembered (FR-02, FR-03)
    ThemeController     light / dark theme, remembered (FR-11)
    NavController       burger menu, active section, progress bar, back to top (FR-04, FR-12)

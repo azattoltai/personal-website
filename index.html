@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Azat Toltay — From Jailau to Code</title>
+  <title>Azat Toltay — KBTU student, future AI engineer</title>
   <meta name="description" content="Personal website of Azat Toltay, Information Systems student at KBTU and future AI engineer from Zhetisay.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
@@ -30,6 +30,11 @@
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-slides" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   </svg>
 
   <header class="site-header">
@@ -67,7 +72,6 @@
         <img class="avatar" src="assets/img/azat-now.jpg" width="720" height="934" data-i18n-attr="alt:about.photoNow.alt" alt="Azat Toltay today, a mirror selfie in an olive shirt-jacket">
         <p class="eyebrow" data-i18n="hero.greeting">Hello, I'm</p>
         <h1 data-i18n="hero.name">Azat Toltay</h1>
-        <p class="tagline">From Jailau to Code<span class="cursor" aria-hidden="true"></span></p>
         <p class="role" data-i18n="hero.role">Information Systems student at KBTU · future AI engineer</p>
         <p class="intro" data-i18n="hero.intro">I come from Zhetisay, a town in the south of Kazakhstan, and today I study in Almaty. I turn my friends' ideas into working web products with the help of AI.</p>
         <div class="actions">
@@ -92,10 +96,6 @@
               <div><dt data-i18n="about.f3.label">Into</dt><dd data-i18n="about.f3.value">AI engineering</dd></div>
             </dl>
           </div>
-          <figure class="child">
-            <img src="assets/img/azat-child.jpg" width="600" height="800" loading="lazy" data-i18n-attr="alt:about.photoChild.alt" alt="Azat as a little boy wearing a toy batyr helmet and armour">
-            <figcaption data-i18n="about.photoChild.cap">The little batyr — where it all started</figcaption>
-          </figure>
         </div>
       </div>
     </section>
@@ -164,7 +164,7 @@
               <h3>Knowledge &amp; Education</h3>
               <p data-i18n="proj.p2.text"></p>
               <ul class="tags"><li>React</li><li>TypeScript</li><li>Node.js</li></ul>
-              <p class="note" data-i18n="proj.p2.note">Private project — the code is not public.</p>
+              <a class="link" href="https://github.com/azattoltai/curator-platform" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.p2.link">Source code on GitHub</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
           </article>
         </div>
@@ -178,11 +178,11 @@
         <h2 id="hob-title" data-i18n="hob.title">Hobbies &amp; activities</h2>
         <p class="muted" data-i18n="hob.intro"></p>
         <ul class="bento">
-          <li class="tile tile--wide"><span class="emoji" aria-hidden="true">🛒</span><h3 data-i18n="hob.h3.t">Small business</h3><p data-i18n="hob.h3.d"></p></li>
-          <li class="tile"><span class="emoji" aria-hidden="true">🎬</span><h3 data-i18n="hob.h1.t">Series &amp; anime</h3><p data-i18n="hob.h1.d"></p></li>
-          <li class="tile"><span class="emoji" aria-hidden="true">🪕</span><h3 data-i18n="hob.h2.t">Music</h3><p data-i18n="hob.h2.d"></p></li>
-          <li class="tile"><span class="emoji" aria-hidden="true">📊</span><h3 data-i18n="hob.h4.t">Services for students</h3><p data-i18n="hob.h4.d"></p></li>
-          <li class="tile"><span class="emoji" aria-hidden="true">🎤</span><h3 data-i18n="hob.h5.t">Volunteering</h3><p data-i18n="hob.h5.d"></p></li>
+          <li class="tile tile--wide"><svg class="tile-icon" aria-hidden="true"><use href="#i-bag"/></svg><h3 data-i18n="hob.h3.t">Small business</h3><p data-i18n="hob.h3.d"></p></li>
+          <li class="tile"><svg class="tile-icon" aria-hidden="true"><use href="#i-film"/></svg><h3 data-i18n="hob.h1.t">Series &amp; anime</h3><p data-i18n="hob.h1.d"></p></li>
+          <li class="tile"><svg class="tile-icon" aria-hidden="true"><use href="#i-music"/></svg><h3 data-i18n="hob.h2.t">Music</h3><p data-i18n="hob.h2.d"></p></li>
+          <li class="tile"><svg class="tile-icon" aria-hidden="true"><use href="#i-slides"/></svg><h3 data-i18n="hob.h4.t">Services for students</h3><p data-i18n="hob.h4.d"></p></li>
+          <li class="tile"><svg class="tile-icon" aria-hidden="true"><use href="#i-mic"/></svg><h3 data-i18n="hob.h5.t">Volunteering</h3><p data-i18n="hob.h5.d"></p></li>
         </ul>
       </div>
     </section>

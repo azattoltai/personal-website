@@ -5,12 +5,12 @@ One page, eight sections reached by anchors (`#hero … #contact`). Source: `dia
 
 | Anchor | Section | Layout (iteration 2) | Content IDs |
 |---|---|---|---|
-| `#hero` | Hero | Round avatar, name, mono tagline with cursor, 2 buttons | C-01, C-03 |
-| `#about` | About | Text + facts list, childhood photo | C-02, C-04 |
+| `#hero` | Hero | Round avatar, name, role, intro, 2 buttons | C-01, C-03 |
+| `#about` | About | Text + facts list | C-02 |
 | `#education` | Education | Two-row timeline | C-05, C-06 |
 | `#subjects` | Subjects | Two-column list | C-07 |
 | `#projects` | Projects | Cards with video thumbnail → dialog | C-08, C-09 |
-| `#hobbies` | Hobbies & Activities | Bento grid | C-10, C-11 |
+| `#hobbies` | Hobbies & Activities | Bento grid with SVG line icons | C-10, C-11 |
 | `#future` | Future | Numbered goals | C-12 |
 | `#contact` | Contact | Large e-mail + copy button, privacy box | C-13 |
 
